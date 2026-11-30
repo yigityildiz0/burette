@@ -79,6 +79,10 @@ Settings > Apps > Installed apps > Cetvel > Uninstall. Your settings and history
 
 Service not running, port conflicts, SmartScreen, missing notifications or WebView2: [docs/INSTALL.md](docs/INSTALL.md#4-troubleshooting). Short answers are in the [FAQ](#faq).
 
+## New models: keep it current
+
+> **Important.** Burette shows the models it knows about. When a new model ships, it is not added automatically: update Burette to the latest release first. If a model you use is still missing or shown wrongly, ask your AI assistant (Claude Code, Codex or similar) to fix it. Point it at this repository, name the model, and it can add it to the source and rebuild. Models are not a fixed list; they need to be updated as new ones arrive.
+
 ## Build from source
 
 You need the Rust toolchain (edition 2024, so Rust 1.85 or newer) with the MSVC target. The UI in `apps/arayuz` is plain HTML, CSS and JavaScript; there is no npm build step.

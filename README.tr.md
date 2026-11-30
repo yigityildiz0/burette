@@ -79,6 +79,10 @@ Ayarlar > Uygulamalar > Yüklü uygulamalar > Cetvel > Kaldır. **Uygulama veril
 
 Servis çalışmıyor, port çakışması, SmartScreen, bildirimlerin görünmemesi ya da WebView2 eksikliği: [docs/KURULUM.md](docs/KURULUM.md#4-sorun-giderme). Kısa yanıtlar [SSS](#sss) bölümünde.
 
+## Yeni modeller: güncel tutun
+
+> **Önemli.** Cetvel (Burette) yalnızca bildiği modelleri gösterir. Yeni bir model çıktığında kendiliğinden eklenmez: önce uygulamayı son sürüme güncelleyin. Kullandığınız bir model hâlâ görünmüyor ya da yanlış görünüyorsa yapay zekâ asistanınızdan (Claude Code, Codex vb.) düzeltmesini isteyin. Bu depoyu gösterip modelin adını söylemeniz yeter; modeli kaynağa ekleyip yeniden derleyebilir. Model listesi sabit değildir, yeni modeller geldikçe güncellenmesi gerekir.
+
 ## Kaynaktan derleme
 
 MSVC hedefli Rust araç zinciri gerekir (edition 2024, yani Rust 1.85 ya da üstü). `apps/arayuz` içindeki arayüz düz HTML, CSS ve JavaScript'tir; npm derleme adımı yoktur.
