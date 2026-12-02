@@ -50,7 +50,7 @@ jobs:
       - name: Etiket ile Cargo sürümü eşleşiyor mu
         run: |
           $surum = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-          if ("v$surum" -ne $env:ETIKET) { throw "Etiket $env:ETIKET, Cargo.toml sürümü $surum: eşleşmiyor." }
+          if ("v$surum" -ne $env:ETIKET) { throw "Etiket $env:ETIKET, Cargo.toml sürümü ${surum} ile eşleşmiyor." }
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           toolchain: stable
