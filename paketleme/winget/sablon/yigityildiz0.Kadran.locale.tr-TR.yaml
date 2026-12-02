@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.10.0.schema.json
+PackageIdentifier: yigityildiz0.Kadran
+PackageVersion: {{SURUM}}
+PackageLocale: tr-TR
+Publisher: Kadran
+PackageName: Kadran
+License: MIT OR Apache-2.0
+ShortDescription: Tüm yapay zekâ limitlerin tek kadranda. Yapay zekâ araçları için yerel kota ölçer.
+Description: Kadran, yapay zekâ araçlarının (Claude, Codex, Antigravity ve diğerleri) kota ve bakiye durumunu bilgisayarınızda yerelde ölçer; tepside ve masaüstünde gösterir. Yönetici izni gerekmez.
+Tags:
+  - yapay-zeka
+  - claude
+  - codex
+  - kota
+ManifestType: locale
+ManifestVersion: 1.10.0

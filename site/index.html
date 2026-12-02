@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadran: every AI limit on one dial</title>
+<meta name="description" content="Kadran is a small Windows tray app that shows your Claude Code, Codex, Antigravity, DeepSeek and OpenCode limits, your pace and your reset times in one place. Free, local, open source.">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="gorsel/logo.svg" type="image/svg+xml">
+<link rel="icon" href="gorsel/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="atla" href="#icerik"><span data-k="skip">Skip to content</span></a>
+
+<header class="ustcubuk">
+  <div class="kap">
+    <a class="marka" href="#top"><img src="gorsel/logo.svg" width="30" height="30" alt=""><span>Kadran</span></a>
+    <nav class="menu" aria-label="Main" data-ka-aria-label="navlabel">
+      <a href="#ozellikler"><span data-k="nav_features">Features</span></a>
+      <a href="#dene"><span data-k="nav_try">Try it</span></a>
+      <a href="#kiyas"><span data-k="nav_compare">Compare</span></a>
+      <a href="#kurulum"><span data-k="nav_install">Install</span></a>
+      <a href="#sss"><span data-k="nav_faq">FAQ</span></a>
+      <a href="demo/"><span data-k="nav_demo">Live demo</span></a>
+    </nav>
+    <div class="araclar">
+      <div class="segment" role="group" aria-label="Language" data-ka-aria-label="langlabel">
+        <button type="button" data-dil="tr" aria-pressed="false">TR</button>
+        <button type="button" data-dil="en" aria-pressed="true">EN</button>
+      </div>
+      <button type="button" class="tema-dugme" id="temaDugme">Auto</button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik">
+
+<section class="hero" id="top">
+  <div class="kap hero-izgara">
+    <div class="hero-metin">
+      <span class="rozet"><span data-k="eyebrow">Windows · free · open source</span></span>
+      <h1><span data-k="h1">Every AI limit on one dial.</span></h1>
+      <p class="lead"><span data-k="lead">Kadran lives in your tray and shows how much of your Claude Code, Codex, Antigravity, DeepSeek and OpenCode limits is left, how fast you are using it, and whether it will last until the reset.</span></p>
+      <div class="hero-eylem">
+        <a class="btn birincil" id="dl" href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x64-setup.exe">
+          <span class="iki"><span id="dlAd">Download for Windows x64</span><small id="dlAlt">Kadran-x64-setup.exe · installer</small></span>
+        </a>
+        <a class="btn" href="demo/"><span data-k="try_demo">Try the live demo</span></a>
+      </div>
+      <p class="hero-not" id="dlNot" aria-live="polite">Version 0.3.0 · Windows 10 and 11 · no administrator rights · free</p>
+      <details class="digerleri" id="digerleri">
+        <summary><span data-k="other_dl">Other downloads and which one fits me</span></summary>
+        <table class="indirme-tablo">
+          <caption class="sr"><span data-k="dl_caption">All Kadran downloads</span></caption>
+          <thead class="sr"><tr><th scope="col"><span data-k="c_arch">Architecture</span></th><th scope="col"><span data-k="c_files">Files</span></th></tr></thead>
+          <tbody>
+            <tr data-mimari="x64"><th scope="row">x64</th><td><a href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x64-setup.exe"><span data-k="t_setup">installer</span></a> <a href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x64-portable.zip"><span data-k="t_zip">portable zip</span></a><br><small><span data-k="d_x64">Most PCs and laptops</span></small></td></tr>
+            <tr data-mimari="arm64"><th scope="row">ARM64</th><td><a href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-arm64-setup.exe"><span data-k="t_setup2">installer</span></a> <a href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-arm64-portable.zip"><span data-k="t_zip2">portable zip</span></a><br><small><span data-k="d_arm">Snapdragon X, Surface with Snapdragon</span></small></td></tr>
+            <tr data-mimari="x86"><th scope="row">x86</th><td><a href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x86-setup.exe"><span data-k="t_setup3">installer</span></a> <a href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x86-portable.zip"><span data-k="t_zip3">portable zip</span></a><br><small><span data-k="d_x86">32-bit Windows 10</span></small></td></tr>
+          </tbody>
+        </table>
+        <p class="hero-not"><span data-k="which_hint">Not sure? Open Settings, System, About and read System type, or run this in PowerShell:</span></p>
+        <pre class="komut" id="archKomut">[System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture</pre>
+        <p class="hero-not" style="margin-bottom:12px"><span data-k="which_map">It prints X64, Arm64 or X86. Checksums: </span><a href="https://github.com/yigityildiz0/kadran/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> · Scoop: <code>scoop bucket add kadran https://github.com/yigityildiz0/kadran</code></p>
+      </details>
+    </div>
+    <figure class="hero-gorsel" style="margin:0">
+      <img class="gorsel-acik" data-gorsel="acilir-acik" src="gorsel/acilir-acik-en.png" width="510" height="810" alt="Kadran popup showing Claude session and weekly limits, pace and cost" data-ka-alt="hero_alt">
+      <img class="gorsel-koyu" data-gorsel="acilir-koyu" src="gorsel/acilir-koyu-en.png" width="510" height="810" alt="Kadran popup showing Claude session and weekly limits, pace and cost" data-ka-alt="hero_alt2">
+      <figcaption class="sahte"><span data-k="demo_data">Built-in demo data, not a real account.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="ozellikler">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust"><span data-k="f_eyebrow">What it does</span></span>
+      <h2><span data-k="f_h2">Know your limits before they know you.</span></h2>
+      <p class="lead"><span data-k="f_lead">One quiet app instead of five dashboards. Read-only, local and small.</span></p>
+    </div>
+    <div class="izgara">
+      <article class="kart"><div class="simge" aria-hidden="true">P</div><h3><span data-k="f1_t">Smart plan detection</span></h3><p><span data-k="f1_p">Finds your plan by itself and shows only the windows that exist. On Ultra there is no 5-hour limit, so none is shown. On Plus and Max there is, so it is.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">T</div><h3><span data-k="f2_t">Pace and risk</span></h3><p><span data-k="f2_p">In reserve, on pace or ahead? Will it last until the reset, and if not, when does it run out and how likely is that?</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">1</div><h3><span data-k="f3_t">Every platform in one place</span></h3><p><span data-k="f3_p">Claude Code, Codex, Antigravity, DeepSeek balance, and local counters for OpenCode and DeepSeek Harness. Per-model sub-limits get their own bars.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">$</div><h3><span data-k="f4_t">Cost, honestly labelled</span></h3><p><span data-k="f4_p">Token counts and a dollar estimate from your local logs, marked "API equivalent": what the same usage would cost at API prices, not your bill.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">◔</div><h3><span data-k="f5_t">Live tray icon and menu</span></h3><p><span data-k="f5_p">The icon redraws itself from your tightest limit. The tray menu lists live numbers, tightest first.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">A</div><h3><span data-k="f6_t">Yours to style</span></h3><p><span data-k="f6_p">Four visual styles, six accent colors, light, dark and high-contrast themes, and 11 languages. Nothing is ever clipped: layouts reflow.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">♿</div><h3><span data-k="f7_t">Keyboard and screen reader friendly</span></h3><p><span data-k="f7_p">Proper roles, focus handling, forced colors and reduced motion. Status is never shown by color alone.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">⌘</div><h3><span data-k="f8_t">Built for your agents</span></h3><p><span data-k="f8_p">A built-in MCP server and a Claude Code statusLine bridge. An agent can ask "which pool still has room?" before it starts a long job.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">🔒</div><h3><span data-k="f9_t">Private by design</span></h3><p><span data-k="f9_p">No OAuth tokens, cookies or browser profiles are read. No model requests are sent. No account, no telemetry. Everything stays on your PC.</span></p></article>
+      <article class="kart"><div class="simge" aria-hidden="true">~</div><h3><span data-k="f10_t">Light on your PC</span></h3><p><span data-k="f10_p">Measured on one machine: the service idles at 0.02% of one core and 3.8 MB (11 MB with every scanner on). The tray host takes 3.4 MB.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="dene">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust"><span data-k="p_eyebrow">Try it</span></span>
+      <h2><span data-k="p_h2">See how Kadran thinks.</span></h2>
+      <p class="lead"><span data-k="p_lead">These two toys use the same rules as the app. Drag, switch, and watch the dial.</span></p>
+    </div>
+    <div class="oyun">
+      <div class="pano" id="tempoPano">
+        <h3><span data-k="pace_t">Pace on a 7-day window</span></h3>
+        <div class="ayar"><label for="kul"><span><span data-k="pace_used">Used so far</span></span><output id="kulCikti">40%</output></label><input type="range" id="kul" min="0" max="100" value="40"></div>
+        <div class="ayar"><label for="gec"><span><span data-k="pace_elapsed">Time of the window gone</span></span><output id="gecCikti">50%</output></label><input type="range" id="gec" min="0" max="100" value="50"></div>
+        <div class="kadran-satir">
+          <div id="tempoDial"></div>
+          <div aria-live="polite"><div class="sonuc-ad" id="tempoAd"></div><div class="sonuc-buyuk" id="tempoBuyuk"></div><div class="sonuc-alt" id="tempoAlt"></div></div>
+        </div>
+        <p class="not-kutu"><span data-k="pace_note">The tick on the dial is where you would be at an even pace. Within 2 points counts as on pace. In the first 3% of a window Kadran shows no pace: too little data.</span></p>
+      </div>
+      <div class="pano" id="planPano">
+        <h3><span data-k="plan_t">Only the windows that exist</span></h3>
+        <div class="segment" role="radiogroup" aria-label="Plan" data-ka-aria-label="planlabel">
+          <button type="button" role="radio" aria-checked="false" data-plan="max">Claude Max</button>
+          <button type="button" role="radio" aria-checked="true" data-plan="ultra">Claude Ultra</button>
+          <button type="button" role="radio" aria-checked="false" data-plan="plus">Codex Plus</button>
+        </div>
+        <div class="plan-kartlar" id="planKartlar"></div>
+        <p class="not-kutu" id="planNot"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ekran">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust"><span data-k="s_eyebrow">Screens</span></span>
+      <h2><span data-k="s_h2">Calm, dense, readable.</span></h2>
+      <p class="lead"><span data-k="s_lead">Every screenshot is the built-in demo, so there is nothing personal in them. You can poke at the real thing in the live demo.</span></p>
+    </div>
+    <div class="sekmeler"><div class="segment" role="tablist" aria-label="Screens" data-ka-aria-label="tablabel">
+      <button type="button" role="tab" aria-selected="true" data-sekme="simdi" id="tab-simdi" aria-controls="panel"><span data-k="tab_now">Main window</span></button>
+      <button type="button" role="tab" aria-selected="false" data-sekme="acilir" id="tab-acilir" aria-controls="panel"><span data-k="tab_popup">Popup</span></button>
+      <button type="button" role="tab" aria-selected="false" data-sekme="ultra" id="tab-ultra" aria-controls="panel"><span data-k="tab_ultra">Ultra plan</span></button>
+      <button type="button" role="tab" aria-selected="false" data-sekme="bagla" id="tab-bagla" aria-controls="panel"><span data-k="tab_connect">Connect</span></button>
+      <button type="button" role="tab" aria-selected="false" data-sekme="ayarlar" id="tab-ayarlar" aria-controls="panel"><span data-k="tab_settings">Settings</span></button>
+    </div></div>
+    <figure id="panel" role="tabpanel" aria-labelledby="tab-simdi" style="margin:0">
+      <div class="cerceve" id="cerceve"><img id="sekmeResim" src="gorsel/pencere-simdi-en.png" width="1920" height="1200" loading="lazy" alt=""></div>
+      <figcaption id="sekmeYazi"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="nasil">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust"><span data-k="h_eyebrow">How it works</span></span>
+      <h2><span data-k="h_h2">One small service, many views.</span></h2>
+      <p class="lead"><span data-k="h_lead">A background service reads each platform through its own official local interface, predicts when each window ends, and publishes one snapshot. The tray, the window and the MCP server all read that same snapshot, so they never disagree.</span></p>
+    </div>
+    <div class="akis">
+      <div class="akis-kol">
+        <div class="akis-kutu"><b>Claude Code</b><span><span data-k="src1">statusLine bridge</span></span></div>
+        <div class="akis-kutu"><b>Codex</b><span>app-server</span></div>
+        <div class="akis-kutu"><b>Antigravity (agy)</b><span><span data-k="src3">usage, opt-in</span></span></div>
+        <div class="akis-kutu"><b>DeepSeek</b><span><span data-k="src4">balance API, your key</span></span></div>
+        <div class="akis-kutu"><b>OpenCode</b><span><span data-k="src5">local counter</span></span></div>
+      </div>
+      <div class="akis-ok" aria-hidden="true"></div>
+      <div class="akis-orta"><h3><span data-k="svc">Kadran service</span></h3><span><span data-k="svc_a">reads, predicts, judges pace</span></span><span><span data-k="svc_b">plan detection · pace and risk · cost</span></span><span><span data-k="svc_c">quiet: sleeps between events</span></span></div>
+      <div class="akis-ok" aria-hidden="true"></div>
+      <div class="akis-kol">
+        <div class="akis-kutu"><b><span data-k="out1">Tray icon + live menu</span></b></div>
+        <div class="akis-kutu"><b><span data-k="out2">Popup and window</span></b></div>
+        <div class="akis-kutu"><b><span data-k="out3">MCP server for agents</span></b></div>
+        <div class="akis-kutu"><b><span data-k="out4">Local JSON files</span></b></div>
+      </div>
+    </div>
+    <p class="not-serit"><span data-k="flow_foot">No tokens or cookies are read. No model requests are sent. No telemetry.</span></p>
+  </div>
+</section>
+
+<section id="iyi">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust"><span data-k="g_eyebrow">Honest summary</span></span>
+      <h2><span data-k="g_h2">The good and the bad.</span></h2>
+      <p class="lead"><span data-k="g_lead">Better to hear the downsides from us than to find them yourself.</span></p>
+    </div>
+    <div class="iki-kol">
+      <div class="kart iyi"><h3><span data-k="good_t">Good</span></h3>
+        <ul class="liste">
+          <li><span><span data-k="good1"><b>Read only.</b> No tokens, cookies or browser profiles, and no model requests, so measuring never spends your quota.</span></span></li>
+          <li><span><span data-k="good2"><b>Local.</b> No account, no telemetry. Data stays in your user folders.</span></span></li>
+          <li><span><span data-k="good3"><b>Light.</b> 0.020 to 0.025% of one core and 3.8 MB at idle with the agent and cost scanners off; 0.9% and 11.4 MB with defaults on a busy machine (previous version: 0.38%, 11 MB).</span></span></li>
+          <li><span><span data-k="good4"><b>Honest about uncertainty.</b> Forecasts are labelled, costs say "API equivalent", unreadable pools say so.</span></span></li>
+        </ul>
+      </div>
+      <div class="kart kotu"><h3><span data-k="bad_t">Bad</span></h3>
+        <ul class="liste">
+          <li><span><span data-k="bad1"><b>Not code-signed.</b> SmartScreen warns on first run. We publish SHA-256 checksums.</span></span></li>
+          <li><span><span data-k="bad2"><b>Windows only.</b> No macOS or Linux build.</span></span></li>
+          <li><span><span data-k="bad3"><b>ARM64 and x86</b> are built in CI but have had little testing on real devices.</span></span></li>
+          <li><span><span data-k="bad4"><b>Measurements come from one machine.</b> Yours will differ.</span></span></li>
+          <li><span><span data-k="bad5"><b>Forecasts are experimental.</b> They have not yet passed our own reliability gate; treat them as hints.</span></span></li>
+          <li><span><span data-k="bad6"><b>Fewer providers</b> than CodexBar: anything that needs a token or cookie is out of scope on purpose.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kiyas">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust"><span data-k="k_eyebrow">Compare</span></span>
+      <h2><span data-k="k_h2">Kadran and CodexBar.</span></h2>
+      <p class="lead"><span data-k="k_lead">Kadran is a Windows-first take on the idea behind CodexBar, the excellent macOS menu bar app. CodexBar covers many more providers and, for some, can read browser cookies or OAuth files. Kadran trades the other way: fewer sources, no secrets read.</span></p>
+    </div>
+    <div class="tablo-sar">
+      <table class="kiyas">
+        <caption class="sr"><span data-k="k_caption">Kadran compared with CodexBar and Cetvel 0.2</span></caption>
+        <thead><tr><th scope="col"></th><th scope="col">CodexBar</th><th scope="col">Cetvel 0.2</th><th scope="col" class="biz">Kadran 0.3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span data-k="r1">Platform</span></th><td data-etiket="CodexBar">macOS</td><td data-etiket="Cetvel 0.2">Windows</td><td class="biz" data-etiket="Kadran 0.3">Windows (x64, ARM64, x86)</td></tr>
+          <tr><th scope="row"><span data-k="r2">Written in</span></th><td data-etiket="CodexBar">Swift</td><td data-etiket="Cetvel 0.2">Rust</td><td class="biz" data-etiket="Kadran 0.3">Rust</td></tr>
+          <tr><th scope="row"><span data-k="r3">Providers</span></th><td data-etiket="CodexBar"><span data-k="r3a">Very many</span></td><td data-etiket="Cetvel 0.2"><span data-k="r3b">Claude, Codex and a few more</span></td><td class="biz" data-etiket="Kadran 0.3"><span data-k="r3c">Claude Code, Codex, Antigravity, DeepSeek, OpenCode, any OpenAI-compatible /quota endpoint</span></td></tr>
+          <tr><th scope="row"><span data-k="r4">Reads tokens or cookies</span></th><td data-etiket="CodexBar"><span data-k="r4a">Some sources do</span></td><td data-etiket="Cetvel 0.2"><span data-k="r4b">No</span></td><td class="biz" data-etiket="Kadran 0.3"><span data-k="r4c">No, by design</span></td></tr>
+          <tr><th scope="row"><span data-k="r5">Plan-aware windows</span></th><td data-etiket="CodexBar"><span data-k="r5a">Data-driven</span></td><td data-etiket="Cetvel 0.2"><span data-k="r5b">Showed a ghost 5-hour window on Ultra</span></td><td class="biz" data-etiket="Kadran 0.3"><span data-k="r5c">Detects the plan, hides windows that do not exist</span></td></tr>
+          <tr><th scope="row"><span data-k="r6">Pace and risk</span></th><td data-etiket="CodexBar"><span data-k="yes">Yes</span></td><td data-etiket="Cetvel 0.2"><span data-k="r6b">Forecast only</span></td><td class="biz" data-etiket="Kadran 0.3"><span data-k="yes2">Yes</span></td></tr>
+          <tr><th scope="row"><span data-k="r7">Cost view</span></th><td data-etiket="CodexBar"><span data-k="yes3">Yes</span></td><td data-etiket="Cetvel 0.2"><span data-k="no1">No</span></td><td class="biz" data-etiket="Kadran 0.3"><span data-k="r7c">Yes, labelled "API equivalent"</span></td></tr>
+          <tr><th scope="row"><span data-k="r8">Idle footprint</span></th><td data-etiket="CodexBar"><span data-k="r8a">Not measured here</span></td><td data-etiket="Cetvel 0.2"><span data-k="r8b">0.38% of one core, 11 MB</span></td><td class="biz" data-etiket="Kadran 0.3"><span data-k="r8c">0.02% to 0.9% of one core, 3.8 to 11.4 MB</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="kurulum">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust"><span data-k="i_eyebrow">Install</span></span>
+      <h2><span data-k="i_h2">Three steps, no administrator.</span></h2>
+      <p class="lead"><span data-k="i_lead">Per-user install, silent install with /S, and it downloads Microsoft WebView2 only if your PC lacks it.</span></p>
+    </div>
+    <div class="adimlar">
+      <div class="adim"><h3><span data-k="st1_t">Download the right file</span></h3><p><span data-k="st1_p">The button at the top picks x64, ARM64 or x86 for you. Or use the table in the first section.</span></p></div>
+      <div class="adim"><h3><span data-k="st2_t">Run it</span></h3><p><span data-k="st2_p">Windows SmartScreen may say "Windows protected your PC" because the app is not code-signed yet. Click More info, then Run anyway. You can check the SHA-256 first.</span></p></div>
+      <div class="adim"><h3><span data-k="st3_t">Connect your tools</span></h3><p><span data-k="st3_p">Open the Connect tab, press Scan, and connect Claude Code, Codex and the others. Numbers appear within a minute.</span></p></div>
+    </div>
+    <div class="yz-kutu">
+      <h3><span data-k="ai_t">Or let your AI install it</span></h3>
+      <p><span data-k="ai_p">Paste this to Claude Code, Codex or any agent that can run PowerShell. The linked file has exact steps, verifies the checksum and never asks you for keys.</span></p>
+      <pre class="komut" id="yzMetin" data-en="Install Kadran on my Windows PC. Follow the instructions at
+https://github.com/yigityildiz0/kadran/blob/main/AGENT-INSTALL.md
+Use PowerShell, do not ask for administrator rights, and stop and tell me
+if any step fails or the checksum does not match." data-tr="Windows bilgisayarıma Kadran'ı kur. Şu dosyadaki yönergeleri izle:
+https://github.com/yigityildiz0/kadran/blob/main/AGENT-INSTALL.md
+PowerShell kullan, yönetici yetkisi isteme; bir adım başarısız olursa
+ya da sağlama toplamı uyuşmazsa dur ve bana söyle.">Install Kadran on my Windows PC. Follow the instructions at
+https://github.com/yigityildiz0/kadran/blob/main/AGENT-INSTALL.md
+Use PowerShell, do not ask for administrator rights, and stop and tell me
+if any step fails or the checksum does not match.</pre>
+      <div class="kopyala-satir"><button type="button" class="btn kucuk" id="kopyala"><span data-k="copy">Copy the prompt</span></button><span class="durum-yazi" id="kopyaDurum" role="status"></span><a href="https://github.com/yigityildiz0/kadran/blob/main/AGENT-INSTALL.md">AGENT-INSTALL.md</a></div>
+    </div>
+    <h3 style="margin-top:40px;margin-bottom:14px"><span data-k="req_t">System requirements</span></h3>
+    <div class="tablo-sar">
+      <table class="tablo-basit">
+        <caption class="sr"><span data-k="req_caption">System requirements</span></caption>
+        <thead><tr><th scope="col"></th><th scope="col"><span data-k="req_min">Minimum</span></th><th scope="col"><span data-k="req_rec">Recommended</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span data-k="req_os">OS</span></th><td><span data-k="req_os_min">Windows 10 22H2 (x64 or x86) or Windows 11 (x64 or ARM64)</span></td><td>Windows 11</td></tr>
+          <tr><th scope="row"><span data-k="req_cpu">CPU</span></th><td><span data-k="req_cpu_min">2 cores</span></td><td><span data-k="req_cpu_rec">4 cores</span></td></tr>
+          <tr><th scope="row">RAM</th><td>4 GB</td><td>8 GB</td></tr>
+          <tr><th scope="row"><span data-k="req_disk">Disk</span></th><td><span data-k="req_disk_min">about 60 MB</span></td><td>SSD</td></tr>
+          <tr><th scope="row"><span data-k="req_other">Other</span></th><td colspan="2"><span data-k="req_webview">WebView2 (ready on Windows 11; the installer fetches it on Windows 10)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hero-not" style="margin-top:14px"><span data-k="req_note">Full guide: </span><a href="https://github.com/yigityildiz0/kadran/blob/main/docs/INSTALL.md" data-tr-href="https://github.com/yigityildiz0/kadran/blob/main/docs/KURULUM.md">INSTALL.md</a> · <a href="https://github.com/yigityildiz0/kadran/blob/main/docs/TROUBLESHOOTING.md" data-tr-href="https://github.com/yigityildiz0/kadran/blob/main/docs/SORUN-GIDERME.md"><span data-k="ts_link">Troubleshooting</span></a></p>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="kap">
+    <div class="baslik">
+      <span class="ust">FAQ</span>
+      <h2><span data-k="q_h2">Questions you may have.</span></h2>
+    </div>
+    <div class="sss">
+      <details><summary><span data-k="q1">Is Kadran safe?</span></summary><p><span data-k="a1">It only reads. It does not read OAuth tokens, cookies or browser profiles and sends no model requests. Everything stays on your PC, and the code is open (MIT or Apache-2.0). The installer is not code-signed yet, so check the SHA-256 against SHA256SUMS.txt.</span></p></details>
+      <details><summary><span data-k="q2">Does it use up my quota?</span></summary><p><span data-k="a2">No. It never sends prompts to a model. It reads limit information your tools already expose locally.</span></p></details>
+      <details><summary><span data-k="q3">Why does Windows warn me?</span></summary><p><span data-k="a3">Because the app is not code-signed yet, and SmartScreen warns about unknown publishers. Click More info, then Run anyway. If you want proof the file is the one we built, compare its SHA-256.</span></p></details>
+      <details><summary><span data-k="q4">Which plans and tools does it support?</span></summary><p><span data-k="a4">Claude (Free, Pro, Max, Ultra) through Claude Code, Codex (Free, Go, Plus, Pro and others), Antigravity, DeepSeek balance, and local usage counters for OpenCode and DeepSeek Harness. Plans are detected automatically.</span></p></details>
+      <details><summary><span data-k="q5">Is the cost number my bill?</span></summary><p><span data-k="a5">No. On a subscription it is an "API equivalent": what the same token usage would cost at API prices.</span></p></details>
+      <details><summary><span data-k="q6">Is there a Mac or Linux version?</span></summary><p><span data-k="a6">No, Kadran is Windows only. On macOS, look at CodexBar, the project that inspired the idea.</span></p></details>
+      <details><summary><span data-k="q7">Does it work on ARM64 or 32-bit Windows?</span></summary><p><span data-k="a7">There are builds for x64, ARM64 and x86. ARM64 and x86 are built and tested in CI but have seen little use on real devices, so please report problems.</span></p></details>
+      <details><summary><span data-k="q8">How do I uninstall it?</span></summary><p><span data-k="a8">Settings, Apps, Installed apps, Kadran, Uninstall. Your settings and history are kept unless you tick "Delete application data".</span></p></details>
+      <details><summary><span data-k="q9">I used Cetvel or Burette. What now?</span></summary><p><span data-k="a9">Just install Kadran. Your data moves over by itself and nothing is deleted. Afterwards, open the Connect tab and apply the Claude bridge again.</span></p></details>
+      <details><summary><span data-k="q10">What does it cost?</span></summary><p><span data-k="a10">Nothing. It is free and open source under MIT or Apache-2.0.</span></p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="kap">
+    <div class="alt-baglar">
+      <a href="https://github.com/yigityildiz0/kadran">GitHub</a>
+      <a href="https://github.com/yigityildiz0/kadran/releases/latest"><span data-k="ft_rel">Releases</span></a>
+      <a href="https://github.com/yigityildiz0/kadran/blob/main/CHANGELOG.md"><span data-k="ft_chg">Changelog</span></a>
+      <a href="https://github.com/yigityildiz0/kadran/blob/main/docs/INSTALL.md" data-tr-href="https://github.com/yigityildiz0/kadran/blob/main/docs/KURULUM.md"><span data-k="ft_inst">Install guide</span></a>
+      <a href="https://github.com/yigityildiz0/kadran/blob/main/docs/TROUBLESHOOTING.md" data-tr-href="https://github.com/yigityildiz0/kadran/blob/main/docs/SORUN-GIDERME.md"><span data-k="ft_ts">Troubleshooting</span></a>
+      <a href="https://github.com/yigityildiz0/kadran/blob/main/AGENT-INSTALL.md">AGENT-INSTALL</a>
+      <a href="demo/"><span data-k="ft_demo">Live demo</span></a>
+    </div>
+    <p><span data-k="ft_legal">Kadran is independent and is not affiliated with or endorsed by Anthropic, OpenAI, Google, DeepSeek, OpenCode or CodexBar. Product names belong to their owners. Licensed under MIT OR Apache-2.0.</span></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

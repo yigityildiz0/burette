@@ -11,7 +11,7 @@
       "minimum": 0
     },
     "yazan": {
-      "description": "Üretici uygulama kimliği (`\"cetvel\"`).",
+      "description": "Üretici uygulama kimliği (`\"cetvel\"`; tüketici uyumu için eski adla sabit değer).",
       "type": "string"
     },
     "surum": {
@@ -57,11 +57,11 @@
       "type": "string"
     },
     "HavuzAnlik": {
-      "description": "Havuzun anlık durumu.",
+      "description": "Havuzun anlık durumu (`plan.md §5.1`).",
       "type": "object",
       "properties": {
         "platform": {
-          "description": "Platform kimliği (`codex`, `deepseek`, `claude`, vb.).",
+          "description": "Platform kimliği (`codex`, `claude`, `deepseek`, vb.).",
           "type": "string"
         },
         "etiket": {
@@ -120,7 +120,7 @@
           }
         },
         "tahmin": {
-          "description": "Pencere bazlı tahmin bilgisi (yeterli okuma biriktiÄinde dolar).",
+          "description": "Pencere bazlı tahmin bilgisi (M4'te dolar).",
           "type": "object",
           "additionalProperties": {
             "$ref": "#/$defs/TahminBilgisi"
@@ -196,6 +196,44 @@
             "null"
           ],
           "format": "double"
+        },
+        "plan": {
+          "description": "Abonelik planı (bilinmiyorsa yok). Arayüz ve tüketiciler için bilgi; kota hesabına girmez.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanBilgisi"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tempo": {
+          "description": "Pencere anahtarına göre tempo (`pencereler` ile aynı anahtarlar; `alt:<kisa>` dahil).\nServis hesaplar; arayüz, tepsi ve modlar yalnız çizer. Boşsa serileştirilmez.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Tempo"
+          }
+        },
+        "hata_sayaci": {
+          "description": "Ardışık okuma hatası sayısı (başarılı okumada sıfırlanır). İlk hata arayüze yansımaz;\nönceki veri gösterilmeye devam eder.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "durum_sayfasi": {
+          "description": "Sağlayıcının durum sayfası özeti (isteğe bağlı; varsayılan kapalı özellik).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurumSayfasi"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -313,10 +351,32 @@
           ]
         },
         "etiket": {
-          "description": "Sağlayıcının ham pencere etiketi (ör. `\"Weekly\"`, `\"5h\"`).",
+          "description": "Sağlayıcının ham pencere etiketi (ör. `\"Weekly\"`, `\"5h\"`) ya da görünen ad (`\"Fable\"`).",
           "type": [
             "string",
             "null"
+          ]
+        },
+        "aktif": {
+          "description": "`false`: pencere var ama başlamadı (sıfırlama yok, kullanım 0; arayüz \"Başlamadı\" der).\nYoksa ya da `true` ise pencere işliyor.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tasindi": {
+          "description": "Bu yükte gelmedi, önceki okumadan taşındı (yalnız kısmi köprü yükünde). Taşınan pencere\ngeçmişe yazılmaz ve tahmine örnek olmaz. Yalnız `true` iken serileştirilir.",
+          "type": "boolean"
+        },
+        "olcum_zamani": {
+          "description": "Taşınan pencerenin asıl ölçüldüğü an (yalnız `tasindi` iken yazılır). Taşıma bu andan\nen çok [`TASIMA_EN_UZUN_SN`] sürer; zincirleme taşımada yaş sıfırlanmaz.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
           ]
         }
       },
@@ -383,6 +443,21 @@
               "type": "null"
             }
           ]
+        },
+        "tasindi": {
+          "description": "Bu yükte gelmedi, önceki okumadan taşındı; geçmişe yazılmaz. Yalnız `true` iken yazılır.",
+          "type": "boolean"
+        },
+        "olcum_zamani": {
+          "description": "Taşınan sayacın asıl ölçüldüğü an (yalnız `tasindi` iken yazılır).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -390,7 +465,7 @@
       ]
     },
     "TahminBilgisi": {
-      "description": "Tahmin bilgisi.",
+      "description": "Tahmin bilgisi (`plan.md §7`).\n\n`saatlik_hiz` her yöntemde duvar saati hızıdır (saatte pencerenin kesri). `profil_v2`\nyönteminde ek alanlar dolar; eski okuyucular bunları yok sayar.",
       "type": "object",
       "properties": {
         "durum": {
@@ -457,6 +532,88 @@
             "null"
           ],
           "format": "double"
+        },
+        "yontem": {
+          "description": "Tahmin yöntemi: `ewma_v1` ya da `profil_v2`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guven": {
+          "description": "Tahmine güven (`0..=1`): veri miktarı, profil kapsamı ve bant genişliğinden.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "aktif_saatlik_hiz": {
+          "description": "Etkin (kullanım süren) saatte pencerenin kesri.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "gorev_orani": {
+          "description": "Tahmin ufkunda beklenen etkin süre oranı (`0..=1`); `saatlik_hiz = aktif × görev`.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "bitis_kesintisiz": {
+          "description": "Aralıksız bu tempoda bitiş anı; sıfırlamadan önce bitmiyorsa yok.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sifirlamada_kullanim": {
+          "description": "Sıfırlama anında beklenen kullanım (`0..=1` kesir) güven aralığı.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KullanimAraligi"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "son_artis": {
+          "description": "Son artışın görüldüğü an.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bosta_sn": {
+          "description": "Boşta geçen süre (sn); kullanım sürüyorsa `0`.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        },
+        "ornek": {
+          "description": "Bu dönemde tahmine giren örnek sayısı.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
         }
       },
       "required": [
@@ -469,6 +626,29 @@
         "deneysel",
         "hazir",
         "tahmin_yok"
+      ]
+    },
+    "KullanimAraligi": {
+      "description": "`p10 ≤ p50 ≤ p90` kesirli aralık.",
+      "type": "object",
+      "properties": {
+        "p10": {
+          "type": "number",
+          "format": "double"
+        },
+        "p50": {
+          "type": "number",
+          "format": "double"
+        },
+        "p90": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "p10",
+        "p50",
+        "p90"
       ]
     },
     "Baski": {
@@ -788,6 +968,196 @@
           "type": "string",
           "const": "gorulmuyor"
         }
+      ]
+    },
+    "PlanBilgisi": {
+      "description": "Havuzun abonelik planı.",
+      "type": "object",
+      "properties": {
+        "kod": {
+          "description": "Makine kodu: `ultra`, `max_20x`, `max_5x`, `pro`, `free`, `plus`, `business`, `team`,\n`enterprise`, `edu` ya da sağlayıcının küçük harfli ham adı.",
+          "type": "string"
+        },
+        "gorunen": {
+          "description": "İnsan okunur ad (ör. `\"Ultra\"`, `\"Max 20x\"`).",
+          "type": "string"
+        },
+        "kaynak": {
+          "description": "Bilginin kaynağı.",
+          "$ref": "#/$defs/PlanKaynagi"
+        },
+        "guven": {
+          "description": "Güven: sağlayıcı yanıtı `kesin`, çıkarım ve önbellek `tahmini`. Eski sayısal değer\n(`0..=1`) de okunur ([`PlanGuveni::sayidan`]); yazımda her zaman metin.",
+          "$ref": "#/$defs/PlanGuveni"
+        }
+      },
+      "required": [
+        "kod",
+        "gorunen",
+        "kaynak",
+        "guven"
+      ]
+    },
+    "PlanKaynagi": {
+      "description": "Plan bilgisinin kaynağı.",
+      "oneOf": [
+        {
+          "description": "Kullanım yanıtının kendisi (ör. köprü yükündeki plan alanı).",
+          "type": "string",
+          "const": "kullanim_yaniti"
+        },
+        {
+          "description": "Yerel profil önbelleği (`~/.claude.json`; bayat olabilir).",
+          "type": "string",
+          "const": "profil_onbellegi"
+        },
+        {
+          "description": "Codex app-server yanıtı (`planType`).",
+          "type": "string",
+          "const": "app_server"
+        },
+        {
+          "description": "Pencere biçiminden ya da ipuçlarından çıkarım.",
+          "type": "string",
+          "const": "tahmin"
+        }
+      ]
+    },
+    "PlanGuveni": {
+      "description": "Plan bilgisinin güveni (`\"kesin\" | \"tahmini\"`).",
+      "oneOf": [
+        {
+          "description": "Sağlayıcının kendi yanıtı (ör. app-server `planType`, kullanım yükündeki plan alanı).",
+          "type": "string",
+          "const": "kesin"
+        },
+        {
+          "description": "Önbellek ya da pencere davranışından çıkarım.",
+          "type": "string",
+          "const": "tahmini"
+        }
+      ]
+    },
+    "Tempo": {
+      "description": "Bir pencerenin harcama temposu (`kadran-mimari.md §3.1`, §6).\n\n`beklenen = geçen süre / pencere uzunluğu`, `fark = kullanılan − beklenen`. `|fark| ≤ 0,02`\n`planinda`; negatif fark `yedekte` (beklenenden az harcandı), pozitif fark `acikta`.\nPencerenin ilk %3'ünde durum `bilinmiyor`.",
+      "type": "object",
+      "properties": {
+        "durum": {
+          "description": "Tempo durumu.",
+          "$ref": "#/$defs/TempoDurumu"
+        },
+        "fark": {
+          "description": "`kullanılan − beklenen` (`-1..=1`).",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "siddet": {
+          "description": "Farkın şiddeti: `|fark|` puan olarak ≤2 `yok`, ≤6 `hafif`, ≤12 `orta`, üstü `guclu`.",
+          "$ref": "#/$defs/TempoSiddeti",
+          "default": "yok"
+        },
+        "yeter": {
+          "description": "Bu hızla kalan pay sıfırlamaya kadar yetiyor mu (hız bilinmiyorsa yok).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "bitis": {
+          "description": "Yetmiyorsa tahmini bitiş anı (UTC `Z`).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "risk": {
+          "description": "Sıfırlamadan önce bitme olasılığı (`0..=1`, %5 adım; tahmin v2 p10/p50/p90'dan).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "required": [
+        "durum"
+      ]
+    },
+    "TempoDurumu": {
+      "description": "Tempo durumu. Bilinmeyen (yeni sürüm) değer `bilinmiyor` okunur.",
+      "oneOf": [
+        {
+          "description": "Beklenenden az harcandı (pay birikiyor).",
+          "type": "string",
+          "const": "yedekte"
+        },
+        {
+          "description": "Beklenen çizgide (`|fark| ≤ 0,02`).",
+          "type": "string",
+          "const": "planinda"
+        },
+        {
+          "description": "Beklenenden çok harcandı.",
+          "type": "string",
+          "const": "acikta"
+        },
+        {
+          "description": "Karar için yeterli veri yok (pencerenin ilk %3'ü, sıfırlama ya da uzunluk bilinmiyor).",
+          "type": "string",
+          "const": "bilinmiyor"
+        }
+      ]
+    },
+    "TempoSiddeti": {
+      "description": "Tempo farkının şiddeti. Bilinmeyen değer `yok` okunur.",
+      "type": "string",
+      "enum": [
+        "hafif",
+        "orta",
+        "guclu",
+        "yok"
+      ]
+    },
+    "DurumSayfasi": {
+      "description": "Sağlayıcı durum sayfası özeti.",
+      "type": "object",
+      "properties": {
+        "seviye": {
+          "description": "Olay seviyesi.",
+          "$ref": "#/$defs/DurumSeviyesi"
+        },
+        "baslik": {
+          "description": "Olay başlığı (sağlayıcının metni; olay yoksa boş olabilir).",
+          "type": "string",
+          "default": ""
+        },
+        "baglanti": {
+          "description": "Durum sayfası bağlantısı.",
+          "type": "string",
+          "default": ""
+        },
+        "zaman": {
+          "description": "Durumun okunduğu ya da olayın güncellendiği an.",
+          "$ref": "#/$defs/UtcZaman"
+        }
+      },
+      "required": [
+        "seviye",
+        "zaman"
+      ]
+    },
+    "DurumSeviyesi": {
+      "description": "Durum sayfası olay seviyesi. Bilinmeyen değer `yok` okunur.",
+      "type": "string",
+      "enum": [
+        "kucuk",
+        "buyuk",
+        "yok"
       ]
     }
   }

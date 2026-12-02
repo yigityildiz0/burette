@@ -1,0 +1,43 @@
+Kadran — taşınabilir sürüm / portable edition
+=============================================
+
+TÜRKÇE
+
+1. Bu zip'i kalıcı bir klasöre açın (ör. Belgeler\Kadran). Zip'in içinden çalıştırmayın.
+2. kadran-masaustu.exe dosyasına çift tıklayın. Kadran tepside (saatin yanında) açılır.
+3. Arka planda ölçüm için servis kaydı (yönetici gerekmez; oturum açılışında başlar):
+     kadran.exe kur --baslat
+4. Kaldırmak için önce servis kaydını silin, sonra klasörü silin:
+     kadran.exe kaldir            (verileri de silmek için: kadran.exe kaldir --veri-sil)
+
+Notlar
+- Ayarlar ve ölçüm verisi bu klasörde değil, %LOCALAPPDATA%\Kadran ve %APPDATA%\Kadran
+  altında tutulur. Eski Cetvel klasörleri varsa "kadran.exe gecis" onları taşır.
+- Windows "Bilgisayarınız korundu" (SmartScreen) derse: Ek bilgi → Yine de çalıştır.
+  Dosyanın bozulmadığını SHA256SUMS.txt ile doğrulayabilirsiniz:
+     Get-FileHash .\Kadran-x64-portable.zip -Algorithm SHA256
+- Masaüstü uygulaması Microsoft Edge WebView2 ister (Windows 10/11'de genelde kuruludur).
+  Yoksa: https://developer.microsoft.com/microsoft-edge/webview2/
+- Komut listesi: kadran.exe --help
+- Proje ve güncel sürümler: https://github.com/yigityildiz0/kadran/releases/latest
+
+
+ENGLISH
+
+1. Extract this zip to a permanent folder (e.g. Documents\Kadran). Do not run it from inside the zip.
+2. Double-click kadran-masaustu.exe. Kadran opens in the system tray (next to the clock).
+3. To measure in the background, register the service (no admin needed; starts at sign-in):
+     kadran.exe kur --baslat
+4. To remove, unregister first, then delete the folder:
+     kadran.exe kaldir            (to also delete data: kadran.exe kaldir --veri-sil)
+
+Notes
+- Settings and data are stored in %LOCALAPPDATA%\Kadran and %APPDATA%\Kadran, not in this
+  folder. Old Cetvel folders, if any, are migrated by "kadran.exe gecis".
+- If Windows SmartScreen says "Windows protected your PC": More info → Run anyway.
+  Verify the download against SHA256SUMS.txt:
+     Get-FileHash .\Kadran-x64-portable.zip -Algorithm SHA256
+- The desktop app needs Microsoft Edge WebView2 (usually present on Windows 10/11).
+  If missing: https://developer.microsoft.com/microsoft-edge/webview2/
+- Command list: kadran.exe --help
+- Project and latest releases: https://github.com/yigityildiz0/kadran/releases/latest

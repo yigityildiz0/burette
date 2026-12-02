@@ -1,0 +1,404 @@
+{
+ "sema": 1,
+ "olusturma": "2026-11-15T19:50:00Z",
+ "yerel_saat_farki_dk": 180,
+ "fiyat_erisim_tarihi": "2026-11-01",
+ "api_degeri_notu": "ÖRNEK VERİ (uydurma): yerel günlüklerin API liste fiyatı karşılığı; abonelik faturası değildir.",
+ "platformlar": {
+  "claude": {
+   "kaynak_bulundu": true,
+   "ilk_dizinleme_tamam": true,
+   "bugun_usd": 8.41,
+   "gun30_usd": 353.58,
+   "token_bugun": 513010,
+   "token_30": 21568380,
+   "istek_bugun": 142,
+   "istek_30": 3911,
+   "son_istek_token": 48210,
+   "son_istek_zamani": "2026-11-15T19:47:00Z",
+   "gunluk": [
+    {
+     "tarih": "2026-10-16",
+     "usd": 21.09,
+     "token": 1286490
+    },
+    {
+     "tarih": "2026-10-17",
+     "usd": 4.81,
+     "token": 293410
+    },
+    {
+     "tarih": "2026-10-18",
+     "usd": 7.51,
+     "token": 458110
+    },
+    {
+     "tarih": "2026-10-19",
+     "usd": 11.23,
+     "token": 685030
+    },
+    {
+     "tarih": "2026-10-20",
+     "usd": 12.66,
+     "token": 772260
+    },
+    {
+     "tarih": "2026-10-21",
+     "usd": 15.77,
+     "token": 961970
+    },
+    {
+     "tarih": "2026-10-22",
+     "usd": 7.48,
+     "token": 456280
+    },
+    {
+     "tarih": "2026-10-23",
+     "usd": 16.58,
+     "token": 1011380
+    },
+    {
+     "tarih": "2026-10-24",
+     "usd": 6.99,
+     "token": 426390
+    },
+    {
+     "tarih": "2026-10-25",
+     "usd": 4.65,
+     "token": 283650
+    },
+    {
+     "tarih": "2026-10-26",
+     "usd": 7.72,
+     "token": 470920
+    },
+    {
+     "tarih": "2026-10-27",
+     "usd": 19.28,
+     "token": 1176080
+    },
+    {
+     "tarih": "2026-10-28",
+     "usd": 4.59,
+     "token": 279990
+    },
+    {
+     "tarih": "2026-10-29",
+     "usd": 7.81,
+     "token": 476410
+    },
+    {
+     "tarih": "2026-10-30",
+     "usd": 12.45,
+     "token": 759450
+    },
+    {
+     "tarih": "2026-10-31",
+     "usd": 9.51,
+     "token": 580110
+    },
+    {
+     "tarih": "2026-11-01",
+     "usd": 6.84,
+     "token": 417240
+    },
+    {
+     "tarih": "2026-11-02",
+     "usd": 16.1,
+     "token": 982100
+    },
+    {
+     "tarih": "2026-11-03",
+     "usd": 10.31,
+     "token": 628910
+    },
+    {
+     "tarih": "2026-11-04",
+     "usd": 18.19,
+     "token": 1109590
+    },
+    {
+     "tarih": "2026-11-05",
+     "usd": 14.51,
+     "token": 885110
+    },
+    {
+     "tarih": "2026-11-06",
+     "usd": 16.4,
+     "token": 1000400
+    },
+    {
+     "tarih": "2026-11-07",
+     "usd": 7.64,
+     "token": 466040
+    },
+    {
+     "tarih": "2026-11-08",
+     "usd": 9.17,
+     "token": 559370
+    },
+    {
+     "tarih": "2026-11-09",
+     "usd": 16.55,
+     "token": 1009550
+    },
+    {
+     "tarih": "2026-11-10",
+     "usd": 13.58,
+     "token": 828380
+    },
+    {
+     "tarih": "2026-11-11",
+     "usd": 22.49,
+     "token": 1371890
+    },
+    {
+     "tarih": "2026-11-12",
+     "usd": 19.59,
+     "token": 1194990
+    },
+    {
+     "tarih": "2026-11-13",
+     "usd": 14.94,
+     "token": 911340
+    },
+    {
+     "tarih": "2026-11-14",
+     "usd": 9.82,
+     "token": 599020
+    },
+    {
+     "tarih": "2026-11-15",
+     "usd": 8.41,
+     "token": 513010
+    }
+   ],
+   "model_paylari": [
+    {
+     "model": "ornek-opus",
+     "gorunen": "Opus (örnek)",
+     "token": 13803763,
+     "usd": 226.29,
+     "pay": 0.64
+    },
+    {
+     "model": "ornek-sonnet",
+     "gorunen": "Sonnet (örnek)",
+     "token": 6254830,
+     "usd": 102.54,
+     "pay": 0.29
+    },
+    {
+     "model": "ornek-haiku",
+     "gorunen": "Haiku (örnek)",
+     "token": 1509787,
+     "usd": 24.75,
+     "pay": 0.07
+    }
+   ],
+   "en_cok_model": "Opus (örnek)",
+   "token_dokumu_30": {
+    "giris": 0,
+    "cikti": 0,
+    "onbellek_yazma": 0,
+    "onbellek_okuma": 0,
+    "akil_yurutme": 0
+   },
+   "fiyati_bilinmeyen_token": 0
+  },
+  "codex": {
+   "kaynak_bulundu": true,
+   "ilk_dizinleme_tamam": true,
+   "bugun_usd": 3.16,
+   "gun30_usd": 118.1,
+   "token_bugun": 192760,
+   "token_30": 7204100,
+   "istek_bugun": 142,
+   "istek_30": 3911,
+   "son_istek_token": 48210,
+   "son_istek_zamani": "2026-11-15T19:47:00Z",
+   "gunluk": [
+    {
+     "tarih": "2026-10-16",
+     "usd": 2.49,
+     "token": 151890
+    },
+    {
+     "tarih": "2026-10-17",
+     "usd": 2.71,
+     "token": 165310
+    },
+    {
+     "tarih": "2026-10-18",
+     "usd": 2.33,
+     "token": 142130
+    },
+    {
+     "tarih": "2026-10-19",
+     "usd": 1.67,
+     "token": 101870
+    },
+    {
+     "tarih": "2026-10-20",
+     "usd": 2.57,
+     "token": 156770
+    },
+    {
+     "tarih": "2026-10-21",
+     "usd": 6.43,
+     "token": 392230
+    },
+    {
+     "tarih": "2026-10-22",
+     "usd": 1.53,
+     "token": 93330
+    },
+    {
+     "tarih": "2026-10-23",
+     "usd": 2.6,
+     "token": 158600
+    },
+    {
+     "tarih": "2026-10-24",
+     "usd": 2.3,
+     "token": 140300
+    },
+    {
+     "tarih": "2026-10-25",
+     "usd": 3.17,
+     "token": 193370
+    },
+    {
+     "tarih": "2026-10-26",
+     "usd": 4.11,
+     "token": 250710
+    },
+    {
+     "tarih": "2026-10-27",
+     "usd": 5.37,
+     "token": 327570
+    },
+    {
+     "tarih": "2026-10-28",
+     "usd": 3.44,
+     "token": 209840
+    },
+    {
+     "tarih": "2026-10-29",
+     "usd": 6.06,
+     "token": 369660
+    },
+    {
+     "tarih": "2026-10-30",
+     "usd": 4.84,
+     "token": 295240
+    },
+    {
+     "tarih": "2026-10-31",
+     "usd": 2.69,
+     "token": 164090
+    },
+    {
+     "tarih": "2026-11-01",
+     "usd": 2.55,
+     "token": 155550
+    },
+    {
+     "tarih": "2026-11-02",
+     "usd": 6.69,
+     "token": 408090
+    },
+    {
+     "tarih": "2026-11-03",
+     "usd": 5.52,
+     "token": 336720
+    },
+    {
+     "tarih": "2026-11-04",
+     "usd": 4.53,
+     "token": 276330
+    },
+    {
+     "tarih": "2026-11-05",
+     "usd": 7.5,
+     "token": 457500
+    },
+    {
+     "tarih": "2026-11-06",
+     "usd": 6.53,
+     "token": 398330
+    },
+    {
+     "tarih": "2026-11-07",
+     "usd": 2.54,
+     "token": 154940
+    },
+    {
+     "tarih": "2026-11-08",
+     "usd": 3.27,
+     "token": 199470
+    },
+    {
+     "tarih": "2026-11-09",
+     "usd": 5.84,
+     "token": 356240
+    },
+    {
+     "tarih": "2026-11-10",
+     "usd": 3.21,
+     "token": 195810
+    },
+    {
+     "tarih": "2026-11-11",
+     "usd": 4.01,
+     "token": 244610
+    },
+    {
+     "tarih": "2026-11-12",
+     "usd": 2.7,
+     "token": 164700
+    },
+    {
+     "tarih": "2026-11-13",
+     "usd": 4.96,
+     "token": 302560
+    },
+    {
+     "tarih": "2026-11-14",
+     "usd": 3.27,
+     "token": 199470
+    },
+    {
+     "tarih": "2026-11-15",
+     "usd": 3.16,
+     "token": 192760
+    }
+   ],
+   "model_paylari": [
+    {
+     "model": "ornek-gpt",
+     "gorunen": "GPT (örnek)",
+     "token": 5835321,
+     "usd": 95.66,
+     "pay": 0.81
+    },
+    {
+     "model": "ornek-mini",
+     "gorunen": "GPT mini (örnek)",
+     "token": 1368779,
+     "usd": 22.44,
+     "pay": 0.19
+    }
+   ],
+   "en_cok_model": "GPT (örnek)",
+   "token_dokumu_30": {
+    "giris": 0,
+    "cikti": 0,
+    "onbellek_yazma": 0,
+    "onbellek_okuma": 0,
+    "akil_yurutme": 0
+   },
+   "fiyati_bilinmeyen_token": 0
+  }
+ }
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""THIRD-PARTY-NOTICES.txt üretir: dağıtılan ikililere (cetvel.exe, cetvel-masaustu.exe) giren
+"""THIRD-PARTY-NOTICES.txt üretir: dağıtılan ikililere (kadran.exe, kadran-masaustu.exe) giren
 Rust bağımlılıklarının adı, sürümü, lisans ifadesi, kaynak adresi ve paketle gelen lisans metinleri.
 
-Kaynak: `cargo metadata` (yalnız Windows x64 hedefi, yalnız normal bağımlılıklar; derleme ve test
+Kaynak: `cargo metadata` (dağıtılan üç Windows hedefinin birleşimi: x64, ARM64, x86; yalnız normal bağımlılıklar; derleme ve test
 bağımlılıkları ikiliye girmez). Lisans metinleri her paketin kendi klasöründeki LICENSE*/COPYING*/
 NOTICE* dosyalarından alınır; aynı metin bir kez yazılır ve paketler ona bağlanır.
 
@@ -24,8 +24,9 @@ from pathlib import Path
 
 DEPO = Path(__file__).resolve().parent.parent
 CIKTI = DEPO / "THIRD-PARTY-NOTICES.txt"
-HEDEF = "x86_64-pc-windows-msvc"
-DAGITILAN = ["cetvel", "cetvel-masaustu"]
+HEDEFLER = ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc", "i686-pc-windows-msvc"]
+INTER_OFL = DEPO / "apps" / "arayuz" / "fontlar" / "OFL-Inter.txt"
+DAGITILAN = ["kadran", "kadran-masaustu"]
 LISANS_DOSYASI = re.compile(r"^(LICEN[SC]E|COPYING|NOTICE|UNLICENSE)([-._].*)?$", re.IGNORECASE)
 # Lisans metni sayılmayacak uzantılar (kaynak kod, betik).
 ATLA_UZANTI = {".rs", ".py", ".sh", ".toml", ".json", ".yml", ".yaml", ".html", ".js"}
@@ -77,7 +78,8 @@ def depo_anahtari(paket: dict) -> str:
 
 def metadata() -> dict:
     cikti = subprocess.run(
-        ["cargo", "metadata", "--format-version", "1", "--locked", "--filter-platform", HEDEF],
+        ["cargo", "metadata", "--format-version", "1", "--locked"]
+        + [b for h in HEDEFLER for b in ("--filter-platform", h)],
         cwd=DEPO,
         check=True,
         capture_output=True,
@@ -197,27 +199,39 @@ def uret(meta: dict) -> str:
         "ÜÇÜNCÜ TARAF BİLDİRİMLERİ / THIRD-PARTY NOTICES",
         "=" * 48,
         "",
-        "Cetvel, MIT ya da Apache-2.0 lisansıyla (seçim sizin) dağıtılır; bkz. LICENSE-MIT ve",
-        "LICENSE-APACHE. Cetvel ikilileri aşağıdaki açık kaynak bileşenleri içerir; her biri kendi",
+        "Kadran, MIT ya da Apache-2.0 lisansıyla (seçim sizin) dağıtılır; bkz. LICENSE-MIT ve",
+        "LICENSE-APACHE. Kadran ikilileri aşağıdaki açık kaynak bileşenleri içerir; her biri kendi",
         "lisansına tabidir. Bu dosya `paketleme/ucuncu_taraf_bildirimleri_uret.py` ile Cargo.lock'tan",
         "üretilir; elle düzenlenmez.",
         "",
-        "Cetvel is dual-licensed under MIT or Apache-2.0 (see LICENSE-MIT and LICENSE-APACHE). The",
-        "Cetvel binaries include the open-source components listed below, each under its own license.",
+        "Kadran is dual-licensed under MIT or Apache-2.0 (see LICENSE-MIT and LICENSE-APACHE). The",
+        "Kadran binaries include the open-source components listed below, each under its own license.",
         "",
-        f"Hedef / target: {HEDEF} · bileşen sayısı / components: {len(paketler)}",
+        f"Hedef / target: {', '.join(HEDEFLER)} · bileşen sayısı / components: {len(paketler)}",
         "",
         "Lisans dağılımı / License summary:",
         *[f"  {say:4d}  {lisans}" for lisans, say in sorted(lisans_ozeti.items(), key=lambda x: (-x[1], x[0]))],
         "",
-        "Arayüz (apps/arayuz) dış kitaplık, yazı tipi ya da görsel içermez; tümü Cetvel'e aittir.",
+        "Arayüz (apps/arayuz) dış kitaplık ya da görsel içermez. Tek dış bileşen Inter yazı tipidir",
+        "(apps/arayuz/fontlar/InterVariable.woff2, SIL Open Font License 1.1; metni aşağıda).",
+        "The UI (apps/arayuz) bundles no third-party library or image; its only third-party asset is",
+        "the Inter typeface (SIL Open Font License 1.1, text below).",
         "Platform adları (Claude, Codex, Antigravity, DeepSeek, OpenCode, DeepSeek Harness)",
-        "yalnız tanımlayıcı olarak kullanılır; sahiplerinin markalarıdır, Cetvel onlarla bağlı değildir.",
+        "yalnız tanımlayıcı olarak kullanılır; sahiplerinin markalarıdır, Kadran onlarla bağlı değildir.",
         "",
         "BİLEŞENLER / COMPONENTS",
         "-" * 23,
         "",
         "\n".join(satirlar),
+        "",
+        "YAZI TİPİ / TYPEFACE",
+        "-" * 20,
+        "",
+        "- Inter 4 (apps/arayuz/fontlar/InterVariable.woff2)",
+        "  lisans: OFL-1.1",
+        "  kaynak: https://github.com/rsms/inter",
+        "~" * 72,
+        INTER_OFL.read_text(encoding="utf-8").replace("\r\n", "\n").strip(),
         "",
         "LİSANS METİNLERİ / LICENSE TEXTS",
         "-" * 32,

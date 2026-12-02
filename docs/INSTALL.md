@@ -1,201 +1,234 @@
-# Installing Burette (Windows)
+# Installing Kadran (Windows)
 
-> Türkçe: [KURULUM.md](KURULUM.md)
+> Türkçe: [KURULUM.md](KURULUM.md) · Back to the [README](../README.md) · Having trouble? [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
-Burette is the English name of Cetvel. On Windows the app, the setup file, the Start menu entry, the service and the command-line tool keep the original name **Cetvel** / `cetvel.exe`, so the steps below use that name.
+Want your AI agent to do this for you? Hand it [AGENT-INSTALL.md](../AGENT-INSTALL.md).
 
-Cetvel installs like a regular Windows app: a single setup file (`Cetvel_<VERSION>_x64-setup.exe`), no administrator rights, shows up as "Cetvel" in the Start menu and Windows search, and is removed from Settings > Apps.
+Kadran installs like a normal Windows app. No administrator rights, no account, no keys.
+
+**Contents:** [1. Which file fits my PC?](#1-which-file-fits-my-pc) · [2. Installer, portable zip or Scoop?](#2-installer-portable-zip-or-scoop) · [3. Install](#3-install) · [4. SmartScreen warning](#4-smartscreen-warning) · [5. Verify the download](#5-verify-the-download-sha-256) · [6. First launch](#6-first-launch) · [7. Update, uninstall, data](#7-updating-uninstalling-and-where-your-data-lives) · [8. Coming from Cetvel or Burette](#8-coming-from-cetvel-or-burette) · [9. WebView2](#9-webview2) · [10. Silent install](#10-silent-install-and-installer-options)
 
 | | |
 |---|---|
-| System | Windows 10 / 11, 64-bit |
-| Rights | No administrator needed (installs for the current user only) |
-| Install location | `%LOCALAPPDATA%\Programs\Cetvel` |
-| Language | Turkish / English, chosen when setup starts |
-| Dependency | Microsoft WebView2 (built into Windows 11; setup downloads it from Microsoft if missing) |
+| System | Windows 10 22H2 (x64 or x86) or Windows 11 (x64 or ARM64) |
+| Hardware | 2 cores and 4 GB RAM at least; 4 cores, 8 GB and an SSD recommended; about 60 MB of disk |
+| Permission | No administrator rights; installs for the current user only |
+| Install folder | `%LOCALAPPDATA%\Programs\Kadran` |
+| Language | The setup asks: Türkçe or English |
+| Component | Microsoft WebView2 (ready on Windows 11; on Windows 10 the setup downloads it if missing) |
 
-## 1. Manual install
+---
 
-1. Open the [Releases page](https://github.com/yigityildiz0/burette/releases) of this repository.
-2. Download **`Cetvel_<VERSION>_x64-setup.exe`** from the latest release.
-3. (Recommended) Check that the file is intact and unmodified. In PowerShell:
+## 1. Which file fits my PC?
 
-   ```powershell
-   Get-FileHash "$env:USERPROFILE\Downloads\Cetvel_<VERSION>_x64-setup.exe" -Algorithm SHA256
-   ```
+<p align="center"><img src="gorseller/hangi-dosya-en.svg" width="760" alt="Which file fits my PC: x64, ARM64 or x86"></p>
 
-   The value must match the SHA-256 published on the release page. If it does not, do not run the file.
-4. Double-click the file. If SmartScreen warns you, see [Troubleshooting](#smartscreen-warning).
-5. Pick a language → **Next** → confirm the install folder → **Install**.
-6. If **Run Cetvel** is ticked on the last page, the app opens and the Cetvel icon appears in the tray.
+Pick by processor architecture, not by how old or new the PC is.
 
-### What setup does
+**Way A: Settings.** Open **Settings > System > About**, then read **System type** under *Device specifications*:
 
-| Step | Details |
+| System type says | You need |
 |---|---|
-| Copies files | `cetvel-masaustu.exe` (app), `cetvel.exe` (background service and command line), `uninstall.exe` |
-| Start menu shortcut | `Cetvel`: found by Windows search, opens the app and lets notifications show under the Cetvel name |
-| Uninstall entry | "Cetvel" in Settings > Apps and Control Panel > Programs and Features |
-| Service registration | Task Scheduler task `CetvelServis` in the root folder: runs `cetvel.exe servis --gizli` with user rights when this user signs in and restarts it if it crashes. The task is bound to the installing user's SID, so no administrator rights are needed. If the task is still refused (e.g. a policy restricts Task Scheduler: "Access is denied"), setup falls back to `CetvelServis` = `"<install>\cetvel.exe" servis --gizli` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`: the service starts at sign-in without a window but is not restarted automatically if it crashes. Either way setup also starts it right away. A `Cetvel\CetvelServis` task from earlier versions and the empty `Cetvel` task folder it leaves are removed |
+| "64-bit operating system, **x64-based** processor" | **x64** |
+| "64-bit operating system, **ARM-based** processor" | **ARM64** |
+| "**32-bit** operating system" (usually x86-based processor) | **x86** |
 
-What setup **does not** do: it does not ask for administrator rights, does not change `PATH`, does not ask for API keys, and does not touch Claude Code `settings.json` (the statusLine link is only made from the app's **Connect** screen, with your approval).
+**Way B: one PowerShell command.** Press the Windows key, type `powershell`, press Enter, paste this and press Enter:
 
-### Upgrading
-
-Run the setup file of the new version. If a previous install is found the window shows two choices, and **the first one, "Uninstall before installing", is preselected.** To keep your settings and links as they are, **select "Do not uninstall"** and click Next. Going back to an older version shows the same window with the same default.
-
-| | Do not uninstall (recommended) | Uninstall before installing (preselected) |
-|---|---|---|
-| How it works | The service is stopped, new files overwrite the old ones, the service is started again | The old version's uninstaller opens and does a full uninstall, then the new version is installed |
-| Settings, measurement history, API keys | kept | kept; but **deleted** if you tick **Delete the application data** in the uninstaller |
-| Claude statusLine link | kept | reverted; re-apply it from the Connect screen if you need it |
-| "Start with Windows" | kept | turned off; turn it on again in the app settings |
-| Service task, Start menu shortcut | kept | removed, recreated by the new install |
-
-If you run the same version again, the preselected choice is **Add/Reinstall components**, which overwrites; **Uninstall Cetvel** does a full uninstall.
-
-A silent install (`/S`) shows no window and always upgrades by overwriting. A passive install (`/P`) also overwrites a newer version, but reinstalling **the same version** with `/P` does a full uninstall first (the statusLine link and "Start with Windows" are reverted); use `/S` to repair the same version.
-
-## 2. Install with an AI agent (copy and paste)
-
-Give the text below to an AI coding agent (Claude Code, Codex, etc.). Before you send it, set `$version` in step 1 to the version you want (see the [Releases page](https://github.com/yigityildiz0/burette/releases); `0.1.0` is the first release).
-
-```text
-Install Cetvel on my Windows computer. Use PowerShell.
-
-Rules:
-- Do not ask for administrator rights or open an elevated terminal.
-- Do not ask for, read or write any API key; do not touch Credential Manager.
-- Do not change SmartScreen, Defender or antivirus settings; do not add exclusions.
-- Do not touch the Claude Code settings.json file.
-- If a step fails, stop, show me the output and tell me what you suggest I do.
-
-Steps:
-1. Download the setup file:
-   $version = "0.2.2"
-   $file = Join-Path $env:TEMP "Cetvel_${version}_x64-setup.exe"
-   Invoke-WebRequest -Uri "https://github.com/yigityildiz0/burette/releases/download/v$version/Cetvel_${version}_x64-setup.exe" -OutFile $file
-2. Compute the SHA-256 and compare it with the value on the release page:
-   (Get-FileHash $file -Algorithm SHA256).Hash
-   If it does not match, do not install and tell me.
-3. Install silently (no administrator needed; location %LOCALAPPDATA%\Programs\Cetvel):
-   Start-Process -FilePath $file -ArgumentList "/S" -Wait
-4. Verify:
-   $cetvel = Join-Path $env:LOCALAPPDATA "Programs\Cetvel\cetvel.exe"
-   & $cetvel durum; "exit code: $LASTEXITCODE"
-   Expected: exit code 0 (service running). Exit code 3 means the service is not running:
-   & $cetvel kur --baslat; Start-Sleep -Seconds 5; & $cetvel durum; "exit code: $LASTEXITCODE"
-5. Show the service registration (task or sign-in fallback):
-   & $cetvel kur --kuru-calistir | Select-Object -First 15
-   schtasks /Query /TN "CetvelServis"   # task path; reports "cannot find" on the fallback path
-   (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run).CetvelServis   # fallback path
-6. Delete the setup file: Remove-Item $file
-7. Give me a short summary: install location, `cetvel durum` exit code and output, which registration path is used (task or sign-in entry).
+```powershell
+[System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
 ```
 
-The command-line tool is in Turkish: `durum` = status, `kur` = install/register, `--baslat` = start, `durdur` = stop, `kaldir` = uninstall, `--veri-sil` = delete data.
-
-### Setup parameters
-
-| Parameter | Meaning |
+| It prints | You need |
 |---|---|
-| `/S` | Silent install: no window, no questions, language follows the system language |
-| `/P` | Passive install: progress bar only |
-| `/D=<folder>` | Install folder. Must come **last** and without quotes: `... /S /D=C:\Tools\Cetvel` |
-| `/R` | With `/S` or `/P`: start the app when setup finishes |
+| `X64` | `Kadran-x64-setup.exe` |
+| `Arm64` | `Kadran-arm64-setup.exe` |
+| `X86` | `Kadran-x86-setup.exe` |
 
-Run setup as the signed-in user; do not run it from an elevated (administrator) terminal, otherwise the service task may be registered for that account.
+Good to know:
 
-## 3. Uninstalling
+- If you have a 64-bit processor but a **32-bit Windows**, you need **x86**. (You can also move to 64-bit Windows, but that means reinstalling Windows; Kadran is not a reason to.)
+- Most laptops and desktops are **x64**. **ARM64** means a Snapdragon-based Windows PC, for example a Copilot+ PC with Snapdragon X or a Surface with a Snapdragon chip. An ARM64 PC can also run the x64 file through emulation, but the ARM64 file is faster and lighter.
+- ARM64 and x86 builds are compiled and tested in CI but have seen little use on real devices. They should work; if they do not, please [open an issue](https://github.com/yigityildiz0/kadran/issues).
 
-**Settings > Apps > Installed apps > Cetvel > Uninstall** (or Control Panel > Programs and Features).
+All files are on the [latest release page](https://github.com/yigityildiz0/kadran/releases/latest). The links below always point to the newest version:
 
-The uninstall window has a **Delete the application data** checkbox; it is **unticked by default.**
+| File | Link |
+|---|---|
+| x64 installer | <https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x64-setup.exe> |
+| ARM64 installer | <https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-arm64-setup.exe> |
+| x86 installer | <https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x86-setup.exe> |
+| x64 / ARM64 / x86 portable zip | `.../Kadran-x64-portable.zip`, `.../Kadran-arm64-portable.zip`, `.../Kadran-x86-portable.zip` |
+| Checksums | <https://github.com/yigityildiz0/kadran/releases/latest/download/SHA256SUMS.txt> |
 
-| | Unticked (default) | Ticked |
+## 2. Installer, portable zip or Scoop?
+
+| | Installer (`setup.exe`) | Portable zip | Scoop |
+|---|---|---|---|
+| Best for | Almost everyone | Locked-down PCs, USB sticks, trying it out | People who already use Scoop |
+| Start menu entry, notifications under the Kadran name | Yes | Created when you run `kadran.exe kur` | Same as portable |
+| Background service registered for you | Yes | One command, see below | One command, see below |
+| Update | Run the newer setup | Replace the folder | `scoop update kadran` |
+| Uninstall | Settings > Apps | `kadran.exe kaldir`, then delete the folder | `kadran kaldir`, then `scoop uninstall kadran` |
+
+If you are not sure, use the **installer**.
+
+## 3. Install
+
+### Installer
+
+1. Download the file for your PC (section 1).
+2. Optional but recommended: [verify the SHA-256](#5-verify-the-download-sha-256).
+3. Double-click the file. If a blue **"Windows protected your PC"** box appears, see [section 4](#4-smartscreen-warning).
+4. Pick your language, then **Next**, confirm the folder, then **Install**.
+5. On the last page leave **Run Kadran** ticked and finish. A Kadran icon appears in the tray (the area near the clock; it may hide behind the **^** arrow).
+
+What the installer does:
+
+| Step | Detail |
+|---|---|
+| Copies files | `kadran-masaustu.exe` (the app), `kadran.exe` (background service and command line), license files, `uninstall.exe` |
+| Start menu shortcut | "Kadran": appears in Windows search and lets notifications carry the Kadran name |
+| Uninstall entry | Settings > Apps and Control Panel > Programs and Features |
+| Background service | A Task Scheduler task `KadranServis` that runs `kadran.exe servis --gizli` when you sign in (as you, not as administrator) and restarts it if it crashes. If the task cannot be created, a fallback entry under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` starts it at sign-in instead. The service is started immediately. |
+
+What it does **not** do: ask for administrator rights, change `PATH`, ask for an API key, or touch Claude Code's `settings.json`. The Claude connection is made only from the app's **Connect** tab, after you confirm.
+
+### Portable zip
+
+1. Download the zip for your architecture and extract it to a folder you will keep, for example `%LOCALAPPDATA%\Programs\Kadran-portable`. The folder holds `kadran-masaustu.exe` (the app), `kadran.exe` (service and command line), license files and a short `KULLANIM.txt` (Turkish and English).
+2. Open PowerShell in that folder and register the service and Start menu shortcut once:
+
+   ```powershell
+   .\kadran.exe kur --baslat
+   ```
+
+3. Start `kadran-masaustu.exe`. The tray icon appears.
+
+Do not move the folder afterwards; the service registration points at it. If you do move it, run `.\kadran.exe kur --baslat` again from the new place. To remove it, run `.\kadran.exe kaldir` first, then delete the folder.
+
+### Scoop
+
+```powershell
+scoop bucket add kadran https://github.com/yigityildiz0/kadran
+scoop install kadran/kadran
+```
+
+If the app says the service is off, run `kadran kur --baslat` once. To uninstall, run `kadran kaldir` first (it removes the service registration), then `scoop uninstall kadran`.
+
+### winget
+
+Planned. There is no winget package yet, so there is no command to give you.
+
+## 4. SmartScreen warning
+
+Kadran is **not code-signed yet**. A code-signing certificate costs money every year, and this is a free, independent project. Because of that, Windows SmartScreen may show a blue box on the first run: **"Windows protected your PC"**.
+
+1. Click **More info**. (The text link is easy to miss, under the message.)
+2. Click **Run anyway**.
+
+How to know the file is the real one: check its SHA-256 against the value we publish, in the next section. If the values match, the file is exactly what the maintainers built and nobody changed it on the way to you. If they do not match, delete the file and download it again.
+
+Do not turn SmartScreen or your antivirus off, and do not add exclusions. If an antivirus flags the file, that is a false positive: report it to the antivirus vendor and tell us.
+
+## 5. Verify the download (SHA-256)
+
+Every release ships a `SHA256SUMS.txt` with one line per file: the hash, two spaces, the file name. This block downloads that file, finds the line for your installer, and compares it with the file you downloaded. Change the first line if your file is not the x64 installer.
+
+```powershell
+$ad = "Kadran-x64-setup.exe"
+$dosya = Join-Path $env:USERPROFILE "Downloads\$ad"
+$gecici = Join-Path $env:TEMP "kadran-sums.txt"
+Invoke-WebRequest "https://github.com/yigityildiz0/kadran/releases/latest/download/SHA256SUMS.txt" -OutFile $gecici
+$beklenen = ((Select-String -Path $gecici -Pattern ([regex]::Escape($ad)) | Select-Object -First 1).Line -split "\s+")[0]
+$gercek = (Get-FileHash $dosya -Algorithm SHA256).Hash
+if ($gercek -ieq $beklenen) { "MATCH: the file is genuine" } else { "MISMATCH: do not run it"; "expected $beklenen"; "got      $gercek" }
+```
+
+If it says **MISMATCH**, do not run the file. Delete it, download it again, and if it still does not match, [tell us](https://github.com/yigityildiz0/kadran/issues).
+
+## 6. First launch
+
+1. **Tray icon.** A small dial appears near the clock. It redraws itself from your tightest limit. If you cannot see it, click the **^** arrow and drag it out. Left-click opens the popup, right-click opens a menu with live numbers.
+2. **Connect tab.** Open the window (the expand button in the popup, or the tray menu), go to **Connect**, and press **Scan**. Kadran checks what is installed on your PC.
+3. **Connect your platforms.** Each platform has its own card:
+   - **Claude (Claude Code):** Kadran shows a diff of the change it would make to the `statusLine` setting in Claude Code's `settings.json`. Your existing command is chained, not replaced, and a timestamped backup is written. Press the confirm button, then restart Claude Code. Until then Claude numbers stay empty.
+   - **Codex:** detected automatically if the Codex app is installed. Nothing to do.
+   - **Antigravity (`agy`):** off by default. It is opt-in because running `agy usage` may carry third-party policy risk; the card explains it.
+   - **DeepSeek:** paste your balance API key. It is stored in Windows Credential Manager.
+   - **OpenCode and DeepSeek Harness:** a single **Connect** button turns on a local usage counter (no quota exists to read). Only session and token counts are read.
+4. Numbers appear within a minute. The cost card fills in after the first indexing, which can take a few minutes on a big log history.
+
+Handy keys: `R` refresh, `Esc` close, `Ctrl+F` search settings, arrow keys move between tabs and cards.
+
+## 7. Updating, uninstalling and where your data lives
+
+### Update
+
+Run the newer setup. When an older install is found, the setup offers two choices and pre-selects the first, "uninstall before installing". To keep your settings and connections exactly as they are, choose **do not uninstall** and continue. The service is stopped, files are overwritten and the service starts again. With a silent install (`/S`) the setup always overwrites in place.
+
+Portable: replace the folder contents (run `.\kadran.exe durdur` first so the files are not in use). Scoop: `scoop update kadran`.
+
+### Uninstall
+
+**Settings > Apps > Installed apps > Kadran > Uninstall.** The uninstaller has an **Delete application data** box, **unticked by default**.
+
+| | Box unticked (default) | Box ticked |
 |---|---|---|
 | Program files, Start menu shortcut, uninstall entry | removed | removed |
-| Service registration (`CetvelServis` task, older `Cetvel\CetvelServis` task, `Run\CetvelServis` fallback), running service | stopped and removed | stopped and removed |
-| "Start with Windows" entry | removed | removed |
-| Claude Code statusLine link | reverted to the original command (with a dated backup) | reverted to the original command |
-| Settings (`%APPDATA%\Cetvel`) and measurement history (`%LOCALAPPDATA%\Cetvel`) | **kept** | removed |
-| `Cetvel/*` API keys in Credential Manager | **kept** | removed |
-| UI cache (`%LOCALAPPDATA%\dev.cetvel.masaustu`) | kept | removed |
+| Service (the `KadranServis` task, the `Run` fallback), running service | stopped and removed | stopped and removed |
+| Claude Code `statusLine` connection | restored to your original command (timestamped backup) | restored |
+| Settings (`%APPDATA%\Kadran`) and history (`%LOCALAPPDATA%\Kadran`) | **kept** | deleted |
+| API keys in Credential Manager (`Kadran/*`) | **kept** | deleted |
 
-Silent uninstall (for an AI agent):
+Silent uninstall:
 
 ```powershell
-$uninstaller = Join-Path $env:LOCALAPPDATA "Programs\Cetvel\uninstall.exe"
-Start-Process -FilePath $uninstaller -ArgumentList "/S" -Wait              # keeps data
-Start-Process -FilePath $uninstaller -ArgumentList "/S /DELETEDATA" -Wait  # also deletes data and keys
+$u = Join-Path $env:LOCALAPPDATA "Programs\Kadran\uninstall.exe"
+Start-Process $u -ArgumentList "/S" -Wait            # keeps your data
+Start-Process $u -ArgumentList "/S /VERISIL" -Wait   # also deletes data and keys
 ```
 
-`/VERISIL` is the Turkish alias of `/DELETEDATA`. The uninstaller copies itself to a temporary folder and runs from there, so the command may return early. To verify: after a few seconds `Test-Path (Join-Path $env:LOCALAPPDATA "Programs\Cetvel\cetvel.exe")` should be `False`, and `schtasks /Query /TN "CetvelServis"` should fail because the task no longer exists, and `(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run).CetvelServis` should be empty.
+### Where your data lives
 
-## 4. Troubleshooting
+| What | Where |
+|---|---|
+| Snapshot files (`anlik.json`, `ajanlar.json`, `maliyet.json`), history database, logs | `%LOCALAPPDATA%\Kadran` |
+| Settings (`ayarlar.toml`) | `%APPDATA%\Kadran` |
+| API keys you entered | Windows Credential Manager, entries named `Kadran/...` |
+| Web view cache | `%LOCALAPPDATA%\io.github.yigityildiz0.kadran` |
 
-### The service is not running
+Paste `%LOCALAPPDATA%\Kadran` into the File Explorer address bar to look inside. Nothing there leaves your PC.
 
-Symptom: a "service is off" banner in the app, `cetvel durum` exits with code 3.
+## 8. Coming from Cetvel or Burette
 
-1. Press **Start service** in the app (also in the tray menu).
-2. Or in a terminal:
+Kadran is the new name of **Cetvel** (and of the GitHub project **Burette**; the old repository address redirects). You do not need to do anything by hand:
 
-   ```powershell
-   $cetvel = Join-Path $env:LOCALAPPDATA "Programs\Cetvel\cetvel.exe"
-   & $cetvel kur --baslat     # re-registers the service (task, else sign-in entry) and starts it
-   & $cetvel durum            # when the service is off, also prints how it is registered
-   ```
+- Just run the Kadran setup. It runs `kadran gecis` for you.
+- Your data **moves automatically** to `%LOCALAPPDATA%\Kadran` and `%APPDATA%\Kadran`. The old `Cetvel` folders stay behind as junctions (shortcut folders) that point to the new place, so older tools keep working. Nothing is deleted.
+- The old service task, the old sign-in entry, the old shortcuts and the old program files are removed. If you had "start with Windows" on, the same choice is carried over.
+- Keys you saved earlier stay readable; new ones are saved as `Kadran/...`.
+- **Do this after upgrading:** open the **Connect** tab and apply the Claude bridge again. The old bridge pointed at `cetvel.exe`, which is gone; Connect recognises it and rewrites it to the new path while keeping your original command. If you registered `cetvel mcp` with an MCP client, change it to `kadran mcp`.
+- Your appearance choices stored in the old web view (theme, accent) reset once; real settings in `ayarlar.toml` are kept. The old web view cache at `%LOCALAPPDATA%\dev.cetvel.masaustu` is not removed automatically and can be deleted by hand.
 
-3. Registration status: `& $cetvel durdur` summarises it when the service is off; for details on the task path use `schtasks /Query /TN "CetvelServis" /V /FO LIST`. On the fallback path, if the entry is disabled in Task Manager > Startup apps it will not start at sign-in; enable it there.
-4. Logs: `%LOCALAPPDATA%\Cetvel\gunluk`
-5. If the service was started from an administrator terminal, a normal user cannot stop it; run `cetvel durdur` in an administrator terminal, then `cetvel kur --baslat` in a normal one.
+You can also run the migration yourself at any time: `kadran gecis`. It is safe to run twice.
 
-### Setup says a file cannot be written
+## 9. WebView2
 
-Setup stops the running service first. If another process is using `cetvel.exe` (the Claude Code statusLine bridge, or `cetvel mcp` started by an MCP client), setup moves the old copy aside in the same folder as `cetvel-eski-<number>.exe` and writes the new one; the moved copy is deleted by the next install or by uninstall. On uninstall, a `cetvel.exe` that is still in use is moved to the temp folder. If you still get an error, close Claude Code and any MCP clients and stop the service by hand:
+The app window is drawn by Microsoft Edge WebView2. Windows 11 has it. On Windows 10 the installer downloads Microsoft's small bootstrapper if it is missing, which needs internet access once. If you are offline, install the **Evergreen Standalone Installer** from Microsoft's WebView2 page first, then run the Kadran setup. Kadran's tray icon and menu are drawn natively and do not need WebView2; only the window does.
+
+## 10. Silent install and installer options
+
+| Option | Meaning |
+|---|---|
+| `/S` | Silent: no window, no questions, language follows the system |
+| `/P` | Passive: progress bar only |
+| `/D=<folder>` | Install folder. Must be **last** and unquoted: `Kadran-x64-setup.exe /S /D=C:\Tools\Kadran` |
+| `/R` | With `/S` or `/P`: start the app when the install ends |
 
 ```powershell
-& (Join-Path $env:LOCALAPPDATA "Programs\Cetvel\cetvel.exe") durdur
+Start-Process .\Kadran-x64-setup.exe -ArgumentList "/S" -Wait
+& "$env:LOCALAPPDATA\Programs\Kadran\kadran.exe" durum; "exit code: $LASTEXITCODE"   # 0 = service running
 ```
 
-Then press **Retry** in setup. If the app is open, close it from the tray with **Quit**.
-
-### Port conflict
-
-The local API listens on `127.0.0.1` only, default port `43117`. If the port is taken, the service picks a free port by itself and writes it to `%LOCALAPPDATA%\Cetvel\baglanti.json`; the app and clients read the port from there. For a fixed port, edit `%APPDATA%\Cetvel\ayarlar.toml`:
-
-```toml
-[http]
-port = 43117
-otomatik_port = true   # false: the service does not start if the port is taken
-```
-
-Restart the service afterwards: `cetvel durdur`, then `cetvel kur --baslat`.
-
-### SmartScreen warning
-
-Cetvel is not code-signed yet, so Windows may show "Windows protected your PC".
-
-1. First compare the file's SHA-256 with the value on the release page (see [Manual install](#1-manual-install)).
-2. If it matches: **More info** → **Run anyway**.
-3. If it does not match, delete the file and download it again.
-
-Do not turn off SmartScreen or your antivirus and do not add exclusions. If your antivirus flags the file wrongly, report a false positive to the vendor and report it as an [issue](https://github.com/yigityildiz0/burette/issues).
-
-### Notifications do not appear
-
-Notifications are tied to the `Cetvel` Start menu shortcut. If the shortcut was deleted, `cetvel kur` recreates it. Check that Cetvel is allowed in Windows Settings > System > Notifications.
-
-### WebView2 is missing
-
-If the app window does not open, Microsoft Edge WebView2 Runtime may be missing. Setup normally downloads it from Microsoft; for offline machines install the "Evergreen" runtime from Microsoft's website.
-
-## 5. Privacy
-
-- Cetvel runs locally; it sends no telemetry or usage statistics and needs no account.
-- It reads quota data from tools on your computer (Codex, Claude Code statusLine; Antigravity only if you explicitly allow it) and only from the balance endpoints of providers you have entered a key for.
-- The local API is reachable only from this computer (`127.0.0.1`) and only with a token; the named pipe is open only to your Windows account.
-- API keys are stored in Windows Credential Manager (`Cetvel/*`), never in plain-text files.
-- Data stays in your own user folders (`%LOCALAPPDATA%\Cetvel`, `%APPDATA%\Cetvel`); you choose whether to delete it when uninstalling.
-- Setup downloads from Microsoft only when WebView2 is missing.
+Run the installer as your normal signed-in user, not from an elevated (administrator) terminal; otherwise the service task may be registered for that other account.

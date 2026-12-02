@@ -1,0 +1,18 @@
+[package]
+name = "kadran-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+kadran-depo.workspace = true
+kadran-model.workspace = true
+kadran-servis.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

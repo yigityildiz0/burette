@@ -1,0 +1,53 @@
+/* Kadran token'ları: tema (data-mod), vurgu (data-vurgu), yoğunluk (data-yogunluk). */
+@font-face { font-family: "Inter"; src: url("../fontlar/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --yazi: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, "Yu Gothic UI", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", sans-serif;
+  --boyut: 13px; --boyut-k: 11.5px; --boyut-b: 22px;
+  --yaricap: 10px; --yaricap-k: 6px;
+  --bosluk: 12px; --bosluk-k: 8px;
+  --cubuk-y: 6px;
+  --gecis: 160ms cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light dark;
+}
+html[data-yogunluk="siki"] { --boyut: 12.5px; --boyut-k: 11px; --boyut-b: 19px; --bosluk: 8px; --bosluk-k: 5px; --cubuk-y: 4px; --yaricap: 8px; }
+
+/* Açık */
+html, html[data-mod="acik"] {
+  --zemin: #f4f4f2; --yuzey: #ffffff; --yuzey2: #ececea; --cizgi: #dcdcd7; --iz: #e3e3df;
+  --metin: #16171a; --metin2: #4f525a; --metin3: #61646d;
+  --rahat: #1d7a45; --dikkat: #8a5300; --risk: #b3261e;
+  --rahat-b: #2e9e5b; --dikkat-b: #d88f12; --risk-b: #d6453a;
+  --golge: 0 1px 2px rgb(0 0 0 / .06);
+}
+html[data-mod="koyu"] {
+  --zemin: #111317; --yuzey: #1a1c22; --yuzey2: #24272f; --cizgi: #2f333c; --iz: #2c2f37;
+  --metin: #f3f4f6; --metin2: #b9bdc6; --metin3: #9a9fab;
+  --rahat: #63d391; --dikkat: #f3b648; --risk: #ff7b6c;
+  --rahat-b: #3fbf74; --dikkat-b: #f0a92c; --risk-b: #f0574a;
+  --golge: none;
+}
+html[data-mod="kontrast"] {
+  --zemin: #000; --yuzey: #000; --yuzey2: #000; --cizgi: #fff; --iz: #555;
+  --metin: #fff; --metin2: #fff; --metin3: #fff;
+  --rahat: #4dff9a; --dikkat: #ffe14d; --risk: #ff8f8f;
+  --rahat-b: #4dff9a; --dikkat-b: #ffe14d; --risk-b: #ff8f8f;
+  --vurgu: #ffe14d !important; --golge: none;
+}
+
+/* Vurgu: açıkta koyu ton (AA metin), koyuda parlak ton */
+html[data-vurgu="mercan"] { --va: #c43d2f; --vk: #ff7a66; }
+html[data-vurgu="okyanus"] { --va: #1c66b4; --vk: #5cb1ff; }
+html[data-vurgu="nane"] { --va: #11775a; --vk: #42d1a4; }
+html[data-vurgu="lavanta"] { --va: #6342cc; --vk: #b29dfc; }
+html[data-vurgu="amber"] { --va: #995800; --vk: #ffbb3d; }
+html[data-vurgu="grafit"] { --va: #454c5a; --vk: #b2bac8; }
+html { --vurgu: var(--va, #c43d2f); }
+html[data-mod="koyu"] { --vurgu: var(--vk, #ff7a66); }
+
+@media (forced-colors: active) {
+  html { --vurgu: Highlight; --cizgi: CanvasText; --metin2: CanvasText; --metin3: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

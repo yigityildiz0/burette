@@ -1,0 +1,38 @@
+[package]
+name = "kadran-masaustu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+kadran-depo.workspace = true
+kadran-model.workspace = true
+kadran-ortak.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.12", features = ["tray-icon"] }
+tauri-plugin-autostart = "2.7"
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-single-instance = "2.5"
+time = { workspace = true, features = ["local-offset"] }
+tiny-skia = "0.12"
+tokio.workspace = true
+tracing.workspace = true
+# Yalnız biçimli stderr günlüğü: çalışma alanındaki `env-filter` (regex) masaüstüne gömülmez.
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt"] }
+windows.workspace = true
+winreg.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "=0.39.1"
+
+[dev-dependencies]
+axum.workspace = true
+# Yalnız testlerde: servis HTTP yönlendiricisiyle uçtan uca istemci testi.
+kadran-servis.workspace = true
+
+[lints]
+workspace = true

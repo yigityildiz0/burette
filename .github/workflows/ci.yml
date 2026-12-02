@@ -1,0 +1,72 @@
+# Sürekli tümleştirme: biçim, clippy ve testler üç Windows mimarisinde.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Bilinen iki eski test canlı sisteme bağlıdır; CI'da atlanır.
+  TEST_ATLA: --skip codex_ve_job --skip servis_istemci_http
+
+jobs:
+  x64:
+    name: x64 (fmt, clippy, test)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Biçim
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --locked --workspace --no-fail-fast -- ${{ env.TEST_ATLA }}
+      - name: Üçüncü taraf bildirimleri güncel mi
+        run: python paketleme/ucuncu_taraf_bildirimleri_uret.py --denetle
+
+  arm64:
+    name: ARM64 (test, yerel)
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - name: clang (ring ARM64 C kodu için)
+        shell: pwsh
+        run: ./paketleme/ci/clang-hazirla.ps1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Test
+        run: cargo test --locked --workspace --no-fail-fast -- ${{ env.TEST_ATLA }}
+
+  x86:
+    name: x86 (32 bit derleme denetimi)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: i686-pc-windows-msvc
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: i686
+      - name: Derleme denetimi (tüm çalışma alanı)
+        run: cargo check --locked --workspace --all-targets --target i686-pc-windows-msvc
+      - name: Servis ve CLI testleri (x86 ikilileri WOW64'te koşar)
+        run: cargo test --locked --workspace --exclude kadran-masaustu --target i686-pc-windows-msvc --no-fail-fast -- ${{ env.TEST_ATLA }}

@@ -1,35 +1,43 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/cetvel-model",
-    "crates/cetvel-tahmin",
-    "crates/cetvel-ajan",
-    "crates/cetvel-baglayici",
-    "crates/cetvel-depo",
-    "crates/cetvel-servis",
-    "crates/cetvel-mcp",
-    "crates/cetvel",
-    "crates/cetvel-masaustu",
+    "crates/kadran-model",
+    "crates/kadran-tahmin",
+    "crates/kadran-ajan",
+    "crates/kadran-baglayici",
+    "crates/kadran-depo",
+    "crates/kadran-servis",
+    "crates/kadran-mcp",
+    "crates/kadran",
+    "crates/kadran-masaustu",
+    "crates/kadran-maliyet",
+    "crates/kadran-ortak",
 ]
 
 [workspace.package]
-version = "0.2.2"
+version = "0.3.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
-cetvel-model = { path = "crates/cetvel-model" }
-cetvel-tahmin = { path = "crates/cetvel-tahmin" }
-cetvel-ajan = { path = "crates/cetvel-ajan" }
-cetvel-baglayici = { path = "crates/cetvel-baglayici" }
-cetvel-depo = { path = "crates/cetvel-depo" }
-cetvel-servis = { path = "crates/cetvel-servis" }
-cetvel-mcp = { path = "crates/cetvel-mcp" }
+kadran-model = { path = "crates/kadran-model" }
+kadran-tahmin = { path = "crates/kadran-tahmin" }
+kadran-ajan = { path = "crates/kadran-ajan" }
+kadran-baglayici = { path = "crates/kadran-baglayici" }
+kadran-depo = { path = "crates/kadran-depo" }
+kadran-servis = { path = "crates/kadran-servis" }
+kadran-mcp = { path = "crates/kadran-mcp" }
+kadran-maliyet = { path = "crates/kadran-maliyet" }
+kadran-ortak = { path = "crates/kadran-ortak" }
 
 axum = "0.8.9"
 clap = { version = "4.6.7", features = ["derive"] }
 getrandom = "0.4.3"
-reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "charset", "http2"] }
+# TLS sağlayıcısı ring: aws-lc-sys x86 (i686) için NASM, ARM64 için ek araç ister; ring hazır
+# nesne dosyalarıyla her üç Windows mimarisinde yalnız MSVC ile derlenir. Sağlayıcı süreç başına
+# `kadran_baglayici::tls_saglayicisini_hazirla()` ile kurulur.
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "charset", "http2"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 rusqlite = { version = "0.39.0", features = ["bundled"] }
 schemars = { version = "1.2.3", features = ["derive"] }
 serde = { version = "1.0.229", features = ["derive"] }
@@ -56,6 +64,7 @@ features = [
     "Win32_Storage_FileSystem",
     "Win32_System_Com",
     "Win32_System_Com_StructuredStorage",
+    "Win32_System_IO",
     "Win32_System_JobObjects",
     "Win32_System_Ole",
     "Win32_System_Pipes",
@@ -78,8 +87,14 @@ incremental = false
 debug = false
 incremental = false
 
+# Sürüm derlemesi: en küçük ve en hızlı ikili (tek kod üretim birimi + tam LTO), sembolsüz.
+# `panic = "abort"` bilinçli olarak YOK: `kadran-ajan` tarayıcı hatasını `catch_unwind` ile
+# yakalıyor ve tokio görev paniklerini yalıtıyor; abort bu korumaları kaldırırdı.
 [profile.release]
-strip = "debuginfo"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }

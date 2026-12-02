@@ -1,23 +1,23 @@
-﻿CETVEL — LİSANS / LICENSE
+﻿KADRAN — LİSANS / LICENSE
 
-Cetvel özgür yazılımdır ve iki lisansla sunulur: MIT ya da Apache 2.0 (hangisini isterseniz).
+Kadran özgür yazılımdır ve iki lisansla sunulur: MIT ya da Apache 2.0 (hangisini isterseniz).
 Kurulumla birlikte LICENSE-MIT.txt, LICENSE-APACHE.txt ve üçüncü taraf bileşenlerin lisanslarını
 listeleyen THIRD-PARTY-NOTICES.txt kurulum klasörüne konur. Aynı belgeler uygulamada
 Ayarlar > Hakkında ve Yasal bölümünden de açılabilir.
 
-Cetvel is free software, dual-licensed under MIT or Apache 2.0, at your option. LICENSE-MIT.txt,
+Kadran is free software, dual-licensed under MIT or Apache 2.0, at your option. LICENSE-MIT.txt,
 LICENSE-APACHE.txt and THIRD-PARTY-NOTICES.txt (licenses of bundled third-party components) are
 installed next to the program and can also be opened from Settings > About & Legal.
 
-Cetvel; Claude, Codex, Antigravity, DeepSeek, OpenCode ya da DeepSeek Harness ile bağlı
+Kadran; Claude, Codex, Antigravity, DeepSeek, OpenCode ya da DeepSeek Harness ile bağlı
 değildir; bu adlar yalnız tanımlayıcıdır ve sahiplerinin markalarıdır.
-Cetvel is not affiliated with the AI platforms it measures; their names are trademarks of their
+Kadran is not affiliated with the AI platforms it measures; their names are trademarks of their
 respective owners and are used only to identify them.
 
 ========================================================================
 MIT License
 
-Copyright (c) 2026 Cetvel katkıcıları (The Cetvel contributors)
+Copyright (c) 2026 Kadran katkıcıları (The Kadran contributors)
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated

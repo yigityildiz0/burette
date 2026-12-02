@@ -1,0 +1,52 @@
+# GitHub Pages: site/ köke, apps/arayuz demo/ altına (yalnız çalışma anı dosyaları).
+# Pages kaynağı depo ayarlarında "GitHub Actions" olmalıdır.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'apps/arayuz/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Siteyi topla
+        run: |
+          set -euo pipefail
+          test -f site/index.html || { echo "::error::site/index.html yok"; exit 1; }
+          mkdir -p _site/demo
+          cp -R site/. _site/
+          # Arayüz: Tauri yoksa kendiliğinden demo kipine geçer. Belge ve araç dosyaları alınmaz.
+          rsync -a --exclude '*.md' --exclude 'araclar/' --exclude '*.mjs' apps/arayuz/ _site/demo/
+          touch _site/.nojekyll
+          test -f _site/demo/index.html
+          find _site -type f | sort
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  yayimla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dagit.outputs.page_url }}
+    steps:
+      - id: dagit
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

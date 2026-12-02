@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "OrkestraUyumV1",
-  "description": "Orkestra v1 uyum belgesi (`orkestra-uyum.json`).",
+  "description": "Orkestra v1 uyum belgesi (`orkestra-uyum.json`, `plan.md §5.2`).",
   "type": "object",
   "properties": {
     "sema": {
@@ -111,6 +111,13 @@
             "string",
             "null"
           ]
+        },
+        "tahmin": {
+          "description": "Pencere (ve `alt:<ad>` alt sayaç) başına bitiş tahmini özeti. Yalnız taze (`ok`) havuzda\nve tahmini olan pencerelerde dolar; boşsa yazılmaz (`sema` 1 kalır).",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/UyumTahmin"
+          }
         }
       },
       "required": [
@@ -177,6 +184,70 @@
       },
       "required": [
         "kalan"
+      ]
+    },
+    "UyumTahmin": {
+      "description": "Orkestra v1 tahmin özeti (`anlik.json` `tahmin` alanının sade biçimi).",
+      "type": "object",
+      "properties": {
+        "bitis": {
+          "description": "Orta (p50) bitiş tahmini.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "erken": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gec": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcZaman"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sifirlanmadan_biter": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "guven": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "durum": {
+          "$ref": "#/$defs/TahminDurumu"
+        }
+      },
+      "required": [
+        "durum"
+      ]
+    },
+    "TahminDurumu": {
+      "type": "string",
+      "enum": [
+        "deneysel",
+        "hazir",
+        "tahmin_yok"
       ]
     }
   }

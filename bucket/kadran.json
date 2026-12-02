@@ -1,0 +1,55 @@
+{
+    "version": "0.3.0",
+    "description": "Tüm yapay zekâ limitlerin tek kadranda: Claude, Codex, Antigravity ve diğerlerinin kotasını yerelde ölçer / Every AI limit on one dial.",
+    "homepage": "https://github.com/yigityildiz0/kadran",
+    "license": "MIT|Apache-2.0",
+    "notes": [
+        "Arka plan ölçümü için (yönetici gerekmez): kadran kur --baslat",
+        "Güncellemeden sonra servis yolunu yenilemek için aynı komutu tekrar çalıştırın.",
+        "To run measurement in the background (no admin): kadran kur --baslat"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-x64-portable.zip"
+        },
+        "arm64": {
+            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-arm64-portable.zip"
+        },
+        "32bit": {
+            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-x86-portable.zip"
+        }
+    },
+    "pre_uninstall": [
+        "if (Test-Path \"$dir\\kadran.exe\") {",
+        "    if ($cmd -eq 'uninstall') { & \"$dir\\kadran.exe\" kaldir | Out-Null }",
+        "    else { & \"$dir\\kadran.exe\" durdur | Out-Null }",
+        "}"
+    ],
+    "bin": "kadran.exe",
+    "shortcuts": [
+        [
+            "kadran-masaustu.exe",
+            "Kadran"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/yigityildiz0/kadran"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yigityildiz0/kadran/releases/download/v$version/Kadran-x64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/yigityildiz0/kadran/releases/download/v$version/Kadran-arm64-portable.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/yigityildiz0/kadran/releases/download/v$version/Kadran-x86-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/yigityildiz0/kadran/releases/download/v$version/SHA256SUMS.txt",
+            "regex": "$sha256\\s+\\*?$basename"
+        }
+    }
+}

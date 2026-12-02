@@ -1,159 +1,218 @@
-[English](README.md) | **Türkçe**
+<p align="right"><b>Türkçe</b> · <a href="README.md">English</a></p>
 
 <p align="center">
-  <img src="apps/arayuz/logo.png" alt="Cetvel logosu" width="96" height="96">
+  <img src="docs/gorseller/logo.svg" width="112" height="112" alt="Kadran logosu">
 </p>
 
-# Cetvel
+<h1 align="center">Kadran</h1>
 
-**Yapay zekâ kullanım sınırları, ölçülmüş hâliyle.**
+<p align="center"><b>Tüm yapay zekâ limitlerin tek kadranda.</b></p>
 
-Cetvel, yapay zekâ kodlama araçlarındaki sınırlarınızdan ne kadarının kaldığını gösteren yerel bir Windows uygulamasıdır: Claude Code'un 5 saatlik ve haftalık pencereleri, Codex, Antigravity'nin üç havuzu ve isteğe bağlı olarak DeepSeek bakiyesi ile yerel kullanım sayaçları. Sistem tepsisinde durur, bir sınır bitmeden önce uyarır ve aynı sayıları kendi betikleriniz ve ajanlarınız için JSON olarak yayımlar.
+<p align="center">
+  Claude Code, Codex, Antigravity, DeepSeek ve OpenCode limitlerinden ne kadarının kaldığını, ne hızla harcadığını ve ne zaman sıfırlanacağını gösteren küçük bir Windows tepsi uygulaması.
+</p>
 
-Aynı anda birkaç yapay zekâ kodlama aracı kullananlar için tasarlandı: her aracın kendi kullanım sayfasını açmadan, hangisinde hâlâ yer olduğunu tek bakışta görürsünüz.
+<p align="center">
+  <a href="https://github.com/yigityildiz0/kadran/releases/latest"><img alt="Sürüm" src="https://img.shields.io/github/v/release/yigityildiz0/kadran?color=c43d2f&label=s%C3%BCr%C3%BCm"></a>
+  <a href="#lisans"><img alt="Lisans" src="https://img.shields.io/badge/lisans-MIT%20OR%20Apache--2.0-454c5a"></a>
+  <a href="https://github.com/yigityildiz0/kadran/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/yigityildiz0/kadran/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Windows 10 ve 11, x64, ARM64, x86" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20%C2%B7%20x64%20%7C%20ARM64%20%7C%20x86-1c66b4">
+</p>
 
-**Hızlı başlangıç:** [Sürümler (Releases) sayfasından](https://github.com/yigityildiz0/burette/releases) `Cetvel_<SÜRÜM>_x64-setup.exe` dosyasını indirin, SHA-256 değerini denetleyin, çalıştırın (yönetici yetkisi gerekmez) ve sistem tepsisindeki simgeye bakın. Ayrıntılar: [Kurulum](#kurulum).
+<p align="center">
+  <a href="https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x64-setup.exe"><b>x64 için indir</b></a> ·
+  <a href="https://yigityildiz0.github.io/kadran/demo/">Canlı demoyu dene</a> ·
+  <a href="https://yigityildiz0.github.io/kadran/">Web sitesi</a> ·
+  <a href="AGENT-INSTALL.md">Yapay zekân kursun</a>
+</p>
 
-Projenin İngilizce yayın adı **Burette**'tir. Crate'ler, çalıştırılabilir dosyalar (`cetvel.exe`, `cetvel-masaustu.exe`), Windows servisi ve veri klasörleri `cetvel` adını kullanır.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/acilir-koyu-tr.png">
+    <img src="docs/gorseller/acilir-acik-tr.png" width="300" alt="Kadran açılır penceresi: Claude oturum ve haftalık limitleri, tempo ve maliyet">
+  </picture>
+  &nbsp;
+  <img src="docs/gorseller/acilir-ultra-tr.png" width="300" alt="Ultra planda Kadran: yalnız haftalık pencere görünür, 5 saatlik pencere yok">
+</p>
 
-Durum: 0.2.2 sürümü; yalnız Windows 10 ve 11 (64 bit) için erken bir yayın.
+<p align="center"><sub>Görüntüler gerçek hesap değil, uygulamanın içindeki demo verisidir.</sub></p>
 
-Cetvel bağımsız bir projedir; Anthropic, OpenAI, Google ya da DeepSeek ile bağı yoktur, bu şirketler tarafından desteklenmez ya da onaylanmaz. Ürün adları yalnız tanımlamak için geçer.
+---
 
-## Desteklenen platformlar
+## İndir
 
-| Platform | Havuzlar | Nasıl okunur | Varsayılan |
+Hangi dosyanın sana uyduğunu bilmiyor musun? **Ayarlar > Sistem > Hakkında** sayfasındaki *Sistem türü* satırına bak ya da PowerShell'de şunu çalıştır:
+
+```powershell
+[System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+```
+
+| Bilgisayarın | Kurulum dosyası (önerilen) | Taşınabilir zip |
+|---|---|---|
+| **x64** (çoğu bilgisayar ve dizüstü) | [Kadran-x64-setup.exe](https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x64-setup.exe) | [Kadran-x64-portable.zip](https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x64-portable.zip) |
+| **ARM64** (Snapdragon X, Snapdragon'lı Surface) | [Kadran-arm64-setup.exe](https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-arm64-setup.exe) | [Kadran-arm64-portable.zip](https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-arm64-portable.zip) |
+| **x86** (32 bit Windows 10) | [Kadran-x86-setup.exe](https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x86-setup.exe) | [Kadran-x86-portable.zip](https://github.com/yigityildiz0/kadran/releases/latest/download/Kadran-x86-portable.zip) |
+
+Sağlama toplamları: [SHA256SUMS.txt](https://github.com/yigityildiz0/kadran/releases/latest/download/SHA256SUMS.txt). Scoop: `scoop bucket add kadran https://github.com/yigityildiz0/kadran`, sonra `scoop install kadran/kadran`. winget: planlanıyor, henüz yayında değil.
+
+Kurulum dosyası kullanıcı başınadır (yönetici yetkisi istemez), `/S` ile sessiz kurulur ve WebView2'yi yalnız bilgisayarında yoksa Microsoft'tan indirir.
+
+**Uygulama henüz kod imzalı değil.** Bu yüzden Windows SmartScreen "Windows bilgisayarınızı korudu" diyebilir. **Ek bilgi**'ye, sonra **Yine de çalıştır**'a tıkla. İstersen önce SHA-256 değerini doğrula; adım adım anlatım [docs/KURULUM.md](docs/KURULUM.md) dosyasında.
+
+<p align="center">
+  <img src="docs/gorseller/hangi-dosya-tr.svg" width="760" alt="Hangi dosya bilgisayarıma uygun: x64, ARM64 ya da x86">
+</p>
+
+## Neden Kadran?
+
+Birkaç yapay zekâ aracına para veriyor olabilirsin. Hepsinin limiti ve limiti gösterme biçimi ayrı. Kadran hepsini tek kadranda toplar, yerelde okur ve yalnız ne kadar kaldığını değil, **bu hızla sıfırlamaya kadar yetip yetmeyeceğini** de söyler.
+
+Fikir, macOS'un güzel menü çubuğu uygulaması [CodexBar](https://github.com/steipete/CodexBar)'dan geliyor; Kadran onun Windows'a odaklı bir yorumu. CodexBar çok daha fazla sağlayıcıyı kapsıyor ve bazılarında tarayıcı çerezini ya da OAuth dosyasını okuyabiliyor. Kadran ters tercihi yapar: daha az kaynak, hiçbir sır okunmaz, çok küçük kaynak tüketimi. Platformuna ve rahatlık seviyene uyanı seç.
+
+| | CodexBar | Cetvel 0.2 (Kadran'ın eski adı) | **Kadran 0.3** |
 |---|---|---|---|
-| Claude (Claude Code) | `claude_max`: 5 saatlik ve haftalık pencere | Claude Code, statusLine komutuna `rate_limits` verisini geçirir; `cetvel kopru statusline` bunu yerel servise iletir ve önceki statusLine komutunuzu da olduğu gibi çalıştırır | Bağla sekmesinden, önizleme ve onayınızla bağlanır |
-| Codex | `codex_plus`: 5 saatlik ve haftalık pencere | Yerel `codex.exe app-server`'ı çalıştırıp `account/rateLimits/read` çağırır; olmazsa `~/.codex/sessions` içindeki kota olaylarına düşer | Codex kurulu ve oturum açıksa açık |
-| Antigravity | `agy_gemini`, `agy_claude_gpt`, `agy_argon` (üç ayrı havuz) | `agy -p /usage` çalıştırılır ve çıktısı ayrıştırılır | **Kapalı**; "istek üzerine" ya da "otomatik" seçimi sizde |
-| DeepSeek (isteğe bağlı) | `deepseek`: hesap bakiyesi, kota değil | API anahtarınızla `GET https://api.deepseek.com/user/balance` | Kapalı |
-| OpenCode (isteğe bağlı) | `opencode`: kullanım sayacı, kota yok | Yerel `opencode.db` (ya da eski `storage/` JSON) içinden oturum ve belirteç toplamları | Kapalı |
-| DeepSeek Harness (isteğe bağlı) | `dsh`: kullanım sayacı, kota yok | `~/.dsh/sessions` içinden oturum ve belirteç toplamları | Kapalı |
-
-OpenCode ve DeepSeek Harness'ın resmî kotası olmadığı için Cetvel yalnız yerel kullanımı sayar ve bu kartları "kota yok · kullanım sayacı" diye gösterir.
-
-## Yüzdeler ne anlama gelir
-
-- Varsayılan olarak her çubuk ve tepsi simgesi **kalanı** gösterir (`%15 kaldı`). Ayarlar > Genel > *Ana yüzde ölçütü* çubukları ve tepsiyi **kullanılana** (`%85 kullanıldı`) çevirir.
-- Bir havuzun birden çok penceresi olabilir (ör. 5 saatlik ve haftalık). Öne çıkan sayı **etkin kalandır**: pencereler arasındaki en düşük kalan. Bu değeri belirleyen pencereye **bağlayıcı pencere** denir.
-- Herhangi bir pencere %0'daysa, öteki pencere %100 gösterse bile havuzun tamamı kullanılamaz sayılır. Örnek: haftalık %0, 5 saatlik %100 ise havuz haftalık sıfırlamaya kadar kapalıdır.
-- JSON dosyalarında `kalan` ve `kullanilan` 0 ile 1 arasında oranlardır; `etkin_kalan` etkin kalandır.
+| Platform | macOS | Windows | **Windows** (x64, ARM64, x86) |
+| Dil | Swift | Rust | **Rust** |
+| Sağlayıcılar | Çok sayıda | Claude, Codex ve birkaç tane daha | Claude Code, Codex, Antigravity, DeepSeek, OpenCode, OpenAI uyumlu her `/quota` ucu |
+| Token ya da çerez okur mu | Bazı kaynaklarda okur | Hayır | **Hayır, tasarım gereği** |
+| Plana duyarlı pencereler | Veri güdümlü | Ultra'da hayalet 5 saatlik pencere gösteriyordu | **Planı algılar, olmayan pencereyi gizler** |
+| Tempo ve risk | Var | Yalnız tahmin | **Var** |
+| Maliyet görünümü | Var | Yok | **Var, "API eşdeğeri" diye etiketli** |
+| Boşta kaynak tüketimi | Burada ölçülmedi | Tek çekirdeğin %0,38'i, 11 MB | **Tek çekirdeğin %0,02-0,9'u, 3,8-11,4 MB** |
 
 ## Özellikler
 
-- **Tepsi, açılır pencere ve geniş pencere:** iki çubuklu tepsi simgesi ve ipucu en dar havuzu gösterir; açılır pencere her havuzu ince çubuklarla ve sıfırlamaya kalan süreyle listeler; geniş pencere platform ayrıntısı ve geçmiş ekler. `Ctrl+Alt+K` açılır pencereyi açar ya da gizler.
-- **Şerit kipi:** ekranın üstünde ya da yanında ince, sürüklenebilir bir kota şeridi; isteğe bağlı tıklama geçirgen kip (önizleme).
-- **Bildirimler:** bir havuz eşiğin altına düşünce (varsayılan kalan eşikleri: Claude 5 saat %15, Claude haftalık %30, diğerleri %20; platform başına değiştirilebilir), mevcut hızla bir pencere sıfırlanmadan bitecekse ve veri bayatlayınca Windows bildirimi gelir. Sessiz saatler ve platform başına susturma vardır.
-- **Tahmin:** tüketim hızı (EWMA) ve pencere başına tahmini bitiş saati; yalnız yeterli okuma varsa gösterilir.
-- **Geçmiş:** okumalar yerel bir SQLite veritabanında tutulur (ham örnekler 90 gün) ve grafikle gösterilir.
-- **Kart düzeni:** havuzları sıralayın, sabitleyin ya da gizleyin.
-- **11 dil:** Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce (Brezilya), Rusça, Japonca, Korece, Basitleştirilmiş ve Geleneksel Çince.
-- **Temalar:** dört renk teması; her biri açık, koyu ya da sistemi izleyen kipte.
-- **Betikler ve ajanlar için:**
-  - `anlik.json` (anlık şema v2) ve `orkestra-uyum.json` (sade uyum şeması v1; her işi zorluğa ve kalan kotaya göre bir modele yönlendiren [Orkestra](https://github.com/yigityildiz0/orkestra) bu dosyayı okur) `%LOCALAPPDATA%\Cetvel` altına atomik olarak yazılır. JSON şemaları [`schema/`](schema/) klasöründedir.
-  - `127.0.0.1` üzerinde yerel HTTP API (varsayılan port 43117, Bearer jeton zorunlu), kullanıcıya özel adlandırılmış boru (named pipe) ve MCP stdio sunucusu (`cetvel mcp`; araçlar `kota_anlik`, `havuz_detay`, `uygun_havuzlar`).
-  - Komut satırı aracı (bkz. [Komut satırı](#komut-satırı)).
+- **Akıllı plan algılama.** Kadran planını kendisi bulur (Claude Free, Pro, Max, Ultra; Codex Free, Go, Plus, Pro ve diğerleri) ve yalnız var olan pencereleri gösterir. Ultra'da 5 saatlik limit yoktur, gösterilmez. Plus ya da Max'ta vardır, gösterilir.
+- **Tempo ve risk.** Her pencere için *yedekte*, *planında* ya da *önde* olduğunu, kotanın sıfırlamaya kadar yetip yetmediğini söyler. Yetmiyorsa ne zaman biteceğini ve bunun ne kadar olası olduğunu da yazar.
 
-## Kurulum
+  <img src="docs/gorseller/tempo-tr.svg" width="640" alt="Tempo satırı: yedekte, planında, önde">
+- **Tüm platformlar tek yerde.** Claude Code, Codex, Antigravity (`agy`), DeepSeek bakiyesi, bir de OpenCode ve DeepSeek Harness için yerel kullanım sayaçları. Model başına haftalık tavan gibi alt limitler kendi çubuğunu alır.
+- **Maliyet "API eşdeğeri" olarak.** Yerel Claude ve Codex günlüklerinden token sayısı ve dolar tahmini. Abonelikte bu bir fatura değil: aynı kullanımın API fiyatıyla ne tutacağını gösterir. Yalnız sayısal `usage` alanları okunur, mesaj metni asla.
+- **Dinamik tepsi simgesi ve canlı menü.** Simge en dar limitine göre kendini çizer, tepsi menüsü canlı sayıları listeler.
+- **4 görsel stil, 6 vurgu rengi, yüksek kontrast kipi.** Kadran, çubuk, minimal ve karo; açık, koyu, sistem ve kontrast temalarıyla.
+- **11 dil:** Türkçe, English, Deutsch, Français, Español, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+- **Klavye ve ekran okuyucu erişimi.** Sekmeler, anahtarlar ve menüler doğru rollerle gelir; zorunlu renkler ve azaltılmış hareket desteklenir. Metin hiçbir yerde kırpılmaz, düzen yer değiştirir (taşma testinde 2.992 birleşim, 0 hata).
+- **Ajanların için.** Yerleşik MCP sunucusu (`kadran mcp`) ve Claude Code `statusLine` köprüsü. Bir ajan uzun işe girmeden "hangi havuzda yer var?" diye sorabilir.
+- **Akıllı bildirimler.** Eşik uyarıları, erken tükenme tahmini, kullanılmayan kota yanmadan önce hatırlatma ve sessiz saatler.
 
-Gereksinim: Windows 10 ya da 11, 64 bit. Yönetici yetkisi gerekmez.
+<p align="center">
+  <img src="docs/gorseller/pencere-simdi-tr.png" width="860" alt="Kadran ana penceresi, tüm havuzlar">
+</p>
 
-1. [Sürümler (Releases) sayfasından](https://github.com/yigityildiz0/burette/releases) `Cetvel_<SÜRÜM>_x64-setup.exe` dosyasını indirin.
-2. SHA-256 değerini sürüm sayfasındakiyle karşılaştırın, sonra çalıştırın.
+## Nasıl çalışır?
 
-Kurulum dosyası henüz kod imzalı değildir; SmartScreen uyarı verebilir. Ayrıntılı adımlar, sessiz kurulum (`/S`), bir YZ kodlama ajanına kurulumu yaptırmak için hazır istem, yükseltme ve kaldırma: [docs/KURULUM.md](docs/KURULUM.md).
+<p align="center">
+  <img src="docs/gorseller/nasil-calisir-tr.svg" width="860" alt="Platformlar Kadran servisini besler; servis tepsi simgesini, pencereyi, MCP sunucusunu ve yerel dosyaları besler">
+</p>
 
-## İlk çalıştırma
+Küçük bir arka plan servisi her platformu kendi resmî yerel arayüzünden okur, yerel veritabanında kısa bir geçmiş tutar, her pencerenin ne zaman biteceğini tahmin eder ve tek bir anlık görüntü dosyası yayınlar. Tepsi simgesi, pencere ve MCP sunucusu aynı dosyayı okur; yani birbirinden farklı sayı göstermez.
 
-1. Kurulum, oturum açtığınızda başlayan bir arka plan servisi kaydeder. Son sayfada **Cetvel'i çalıştır** işaretliyse uygulama açılır ve simgesi sistem tepsisinde görünür; açılır pencere için simgeye tıklayın ya da `Ctrl+Alt+K`'ya basın.
-2. Codex kuruluysa ve oturum açıksa kendiliğinden görünür.
-3. Claude için **Bağla** sekmesini açıp statusLine bağlantısını onaylayın (önce önizleme görürsünüz ve tarihli bir yedek alınır). Ardından Claude Code'u bir kez kullanın; ilk okuma böylece gelir.
-4. Antigravity, DeepSeek ve yerel kullanım sayaçları, uygulamada siz açana kadar kapalı kalır.
+## İyi yanlar, kötü yanlar
 
-## Kaldırma
+**İyi yanlar**
 
-Ayarlar > Uygulamalar > Yüklü uygulamalar > Cetvel > Kaldır. **Uygulama verilerini sil** kutusunu işaretlemezseniz ayarlarınız ve geçmişiniz korunur. Sessiz kaldırma ve nelerin silindiği: [docs/KURULUM.md](docs/KURULUM.md#3-kaldırma).
+- Yalnız okur. OAuth token'ı, çerez ve tarayıcı profili yok. Modele istek gitmez; yani Kadran kotanı ölçmek için harcamaz.
+- Her şey bilgisayarında kalır. Hesap yok, telemetri yok.
+- Hafif. Tek bir makinede ölçüldü: ajan ve maliyet tarayıcısı kapalıyken servis boşta tek çekirdeğin %0,020-0,025'ini ve 3,8 MB özel bellek kullandı. Varsayılan ayarlarla, çok sayıda Claude ajanının çalıştığı makinede %0,9 ve 11,4 MB ölçüldü. Arka plandaki masaüstü konağı 3,4 MB tuttu (10 saniye sonra çalışma kümesi yaklaşık 1,2 MB). 8 GB'lık günlüğün ilk maliyet dizinlemesi düşük öncelikle yaklaşık 9,5 dakika sürdü.
+- Belirsizlik konusunda dürüst. Tahminler etiketli, maliyet "API eşdeğeri" diye etiketli; okunamayan havuz eski sayıyı taze gibi göstermek yerine bunu söyler.
+
+**Kötü yanlar (bizden duymak daha iyi)**
+
+- **Kod imzalı değil.** İlk çalıştırmada SmartScreen uyarır. Dosyayı doğrulayabilmen için SHA-256 değerlerini yayımlıyoruz.
+- **Yalnız Windows.** macOS ya da Linux sürümü yok.
+- **ARM64 ve x86 CI'da derleniyor ama gerçek cihazlarda az denendi.** Yaygın yol x64. ARM64 ya da x86'da bir şey bozulursa lütfen sorun aç.
+- **Yukarıdaki ölçümler tek bir makineden.** Seninkinde farklı çıkabilir.
+- **Tahminler deneysel.** Uzun pencerelerde (gün, hafta) tahmin edici gerçek geçmişin yalnız birkaç kapanmış dönemiyle sınandı ve kendi güvenilirlik kapımızı henüz geçemedi. "Yaklaşık 2 gün sonra biter" ifadesini söz değil, ipucu say.
+- **CodexBar'dan az sağlayıcı.** Token ya da çerez gerektirecek her şey bilerek kapsam dışı.
+- **Antigravity okuması izne bağlı**, çünkü `agy usage` çalıştırmak üçüncü taraf politikası açısından risk taşıyabilir. Kadran önce sorar.
+
+## Gizlilik
+
+- Kadran **OAuth token'ı, çerez ya da tarayıcı profili okumaz**; Claude Code'un kimlik dosyasını hiç açmaz.
+- **Modele istek göndermez.** Yalnız salt okunur kota ve bakiye arayüzlerine sorar.
+- Girmeyi seçtiğin API anahtarları Windows Kimlik Bilgileri Yöneticisi'nde ve bellekte durur; gösterilebilecek her yerde maskelenir.
+- Maliyet taraması yalnız sayısal token sayaçlarını okur. İstem ve yanıtlar asla okunmaz; tarama Ayarlar'dan kapatılabilir.
+- Veriler `%LOCALAPPDATA%\Kadran` ve `%APPDATA%\Kadran` altında kalır. Yerel API yalnız `127.0.0.1` üzerinde dinler ve jeton ister. Telemetri yok.
+- Kadran'ın tetiklediği tek indirme Microsoft WebView2'dir ve yalnız bilgisayarında henüz yoksa.
+
+## Sistem gereksinimleri
+
+| | En düşük | Önerilen |
+|---|---|---|
+| İşletim sistemi | Windows 10 22H2 (x64 ya da x86) veya Windows 11 (x64 ya da ARM64) | Windows 11 |
+| İşlemci | 2 çekirdek | 4 çekirdek |
+| RAM | 4 GB | 8 GB |
+| Disk | yaklaşık 60 MB | SSD |
+| Diğer | WebView2 (Windows 11'de hazır; Windows 10'da kurulum indirir) | |
+
+RAM'i 8 GB'ın altındaki bilgisayarlarda Kadran, pencereyi kapattıktan bir dakika sonra pencerenin web görünümünü bırakır ve yalnız tepsi konağını tutar; böylece küçük kalır.
+
+## Hızlı kurulum
+
+1. Yukarıdaki tablodan bilgisayarına uygun dosyayı indir.
+2. Çalıştır. SmartScreen çıkarsa **Ek bilgi**, sonra **Yine de çalıştır**.
+3. **Bağla** sekmesini aç, **Tara**'ya bas ve kullandığın platformları bağla.
+
+Betikler için sessiz kurulum: `Kadran-x64-setup.exe /S`. Gerisi (hangi dosya, sağlama toplamı, taşınabilir zip, Scoop, güncelleme, kaldırma, Cetvel ya da Burette'ten geçiş) **[docs/KURULUM.md](docs/KURULUM.md)** dosyasında.
+
+## Yapay zekânla kur
+
+Bunu Claude Code'a, Codex'e ya da PowerShell çalıştırabilen herhangi bir ajana ver. Bağlantıdaki dosyada sağlama toplamı doğrulaması dahil kesin, sıralı adımlar var; ajana senden anahtar ya da token istememesini de söyler.
+
+```text
+Windows bilgisayarıma Kadran'ı kur. Şu dosyadaki yönergeleri izle:
+https://github.com/yigityildiz0/kadran/blob/main/AGENT-INSTALL.md
+PowerShell kullan, yönetici yetkisi isteme; bir adım başarısız olursa
+ya da sağlama toplamı uyuşmazsa dur ve bana söyle.
+```
+
+Ajan için yönergeler: [AGENT-INSTALL.md](AGENT-INSTALL.md) (İngilizce, altında Türkçe bölümü var).
 
 ## Sorun giderme
 
-Servis çalışmıyor, port çakışması, SmartScreen, bildirimlerin görünmemesi ya da WebView2 eksikliği: [docs/KURULUM.md](docs/KURULUM.md#4-sorun-giderme). Kısa yanıtlar [SSS](#sss) bölümünde.
+Tam tablo **[docs/SORUN-GIDERME.md](docs/SORUN-GIDERME.md)** dosyasında. Her satır, Claude'una ya da başka bir ajana yapıştırabileceğin bir cümleyle biter. Sık görülenler:
 
-## Yeni modeller: güncel tutun
-
-> **Önemli.** Cetvel (Burette) yalnızca bildiği modelleri gösterir. Yeni bir model çıktığında kendiliğinden eklenmez: önce uygulamayı son sürüme güncelleyin. Kullandığınız bir model hâlâ görünmüyor ya da yanlış görünüyorsa yapay zekâ asistanınızdan (Claude Code, Codex vb.) düzeltmesini isteyin. Bu depoyu gösterip modelin adını söylemeniz yeter; modeli kaynağa ekleyip yeniden derleyebilir. Model listesi sabit değildir, yeni modeller geldikçe güncellenmesi gerekir.
-
-## Kaynaktan derleme
-
-MSVC hedefli Rust araç zinciri gerekir (edition 2024, yani Rust 1.85 ya da üstü). `apps/arayuz` içindeki arayüz düz HTML, CSS ve JavaScript'tir; npm derleme adımı yoktur.
-
-```powershell
-cargo build --release                                  # cetvel.exe ve cetvel-masaustu.exe
-cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
-```
-
-Kurulum dosyası için Tauri CLI'yi kurun (`cargo install tauri-cli --version "^2" --locked`) ve şunu çalıştırın:
-
-```powershell
-pwsh -File paketleme/kurulum-dosyasi-uret.ps1   # -> target/release/bundle/nsis/Cetvel_<SÜRÜM>_x64-setup.exe
-```
-
-Betik yerel derleme yollarını yeniden eşler (`--remap-path-prefix`, `/d1trimfile:`); böylece kullanıcı klasörünüz çalıştırılabilir dosyalara girmez. Ardından çıktıda bu yolu arar ve SHA-256 değerini yazar. Düz `cargo tauri build` de çalışır ama çıktısında yerel yollar kalır, yayımlanmamalıdır.
+| Belirti | Hızlı çözüm |
+|---|---|
+| SmartScreen kurulum dosyasını engelliyor | Ek bilgi, sonra Yine de çalıştır (SHA-256'yı denetledikten sonra) |
+| Tepside simge yok | Gizli simgelere (^ oku) bak; Kadran'ı Başlat menüsünden aç |
+| "Servis kapalı" | Uygulamada **Servisi başlat**'a bas ya da `kadran.exe kur --baslat` çalıştır |
+| Claude sayıları hiç gelmiyor | Bağla sekmesinde statusLine köprüsünü uygula, Claude Code'u yeniden başlat |
+| Ultra'da 5 saatlik pencere görünüyor | Eski sürümdesin; 0.3.0'a güncelle |
+| Maliyet boş | İlk dizinleme sürüyor; birkaç dakika ver |
 
 ## Komut satırı
 
 ```powershell
-cetvel durum                 # son anlığı okur (servis çalışmıyorsa çıkış kodu 3)
-cetvel oku --codex           # bir bağlayıcıdan tek seferlik okur, anlık JSON'unu yazar
-cetvel servis                # arka plan servisini ön planda çalıştırır
-cetvel kur --kuru-calistir   # servis kaydını hiçbir şeyi değiştirmeden önizler
-cetvel durdur                # çalışan servisi durdurur
-cetvel dogrula               # anlık dosyalarını şemaya göre doğrular
-cetvel mcp                   # MCP stdio sunucusunu başlatır
+kadran durum              # durum; çıkış kodu 0 = servis çalışıyor, 3 = durmuş
+kadran durum --json       # aynısı JSON olarak
+kadran oku --codex        # tek bir bağlayıcıyı bir kez oku
+kadran servis             # arka plan servisini bu pencerede çalıştır
+kadran kur --baslat       # servisi kaydet ve başlat
+kadran durdur             # çalışan servisi durdur
+kadran kaldir             # kayıtları kaldır (veriyi de silmek için --veri-sil)
+kadran gecis              # eski Cetvel ya da Burette kurulumunu geçir
+kadran mcp                # stdio üzerinden MCP sunucusu
+kadran dogrula            # anlık görüntü dosyalarını doğrula
 ```
 
-## Gizlilik
+Gerisi için `kadran --help`.
 
-- **Yerelde çalışır.** Hesap, telemetri ya da analitik yoktur. HTTP API yalnız `127.0.0.1` (varsa `[::1]`) üzerinde dinler, yalnız loopback `Host` başlığını kabul eder ve jeton ister; adlandırılmış boru yalnız sizin Windows hesabınıza açıktır.
-- **Model isteği yok.** Cetvel hiçbir modele istem göndermez. Kendi yaptığı tek ağ isteği isteğe bağlı DeepSeek bakiye çağrısıdır. Codex ve Antigravity kendi yerel komut satırı araçlarıyla sorgulanır.
-- **Neyi okur:**
-  - Claude: Claude Code'un statusLine komutuna geçirdiği `rate_limits` verisi ve `~/.claude/settings.json` (statusLine bağlantısını göstermek ve onayınızla değiştirmek için; önce tarihli yedek alınır).
-  - Codex: `codex.exe app-server` çıktısı, `~/.codex/sessions` içindeki kota olayları ve `~/.codex/auth.json` dosyasının var olup olmadığı (içeriği okunmaz).
-  - Antigravity: yalnız izin verdikten sonra `agy -p /usage` çıktısı. `hub_*.json` dosyaları hiç okunmaz.
-  - OpenCode ve DeepSeek Harness: yalnız oturum sayısı ve belirteç toplamları; istem, yanıt, başlık ya da `auth.json` asla.
-  - Yerel ajan API'si (`/v1/ajanlar`) için: Codex oturum günlükleri ve Antigravity'nin `conversation_summaries.db` dosyası; yalnız tür, sayı, zaman ve karma kimliğe indirgenir. İstem metni, komut satırı ya da dosya yolu tutulmaz.
-- **Neyi yazar:** ayarlar `%APPDATA%\Cetvel\ayarlar.toml`; anlıklar, geçmiş, günlükler ve bağlantı bilgisi `%LOCALAPPDATA%\Cetvel` (yalnız kullanıcıya açık dosya izinleriyle). API anahtarları düz metin dosyaya değil Windows Kimlik Bilgisi Yöneticisi'ne (`Cetvel/<ad>`) yazılır.
-- **Kaldırma**, *Uygulama verilerini sil* kutusunu işaretlemezseniz verilerinizi korur.
+## Kaynaktan derleme
 
-## SSS
+```powershell
+cargo test --workspace --no-fail-fast
+cargo clippy --workspace --all-targets -- -D warnings
+node araclar/arayuz/kadran_tasma.mjs      # arayüz taşma testi (Edge ya da Chrome gerekir)
+pwsh -File paketleme/kurulum-dosyasi-uret.ps1
+```
 
-**Bir çubuk doluyken havuz neden "kullanılamaz" diyor?**
-Aynı havuzun başka bir penceresi %0'dadır. Havuzu en dar penceresi sınırlar; bkz. [Yüzdeler ne anlama gelir](#yüzdeler-ne-anlama-gelir).
+Rust 2024 çalışma alanı, Tauri 2 masaüstü konağı ve `apps/arayuz` içinde bağımlılıksız HTML, CSS ve ES modüllü bir ön yüz. Aynı ön yüz canlı demo olarak da çalışır.
 
-**Claude verisi görünmüyor.**
-Claude verisi yalnız Claude Code çalışırken ve statusLine'ı yenilenirken gelir. Bağla sekmesinden statusLine bağlantısını kurun, sonra Claude Code'u bir kez kullanın.
+## Resmî bir bağı yok
 
-**Antigravity neden kapalı?**
-Okumak için `agy -p /usage` çalıştırmak gerekir; bu, üçüncü taraf araç politikalarıyla çelişebilir. İzni istek üzerine ya da otomatik olarak vermeye siz karar verirsiniz.
-
-**macOS ya da Linux'ta çalışır mı?**
-Hayır. Cetvel yalnız Windows'ta bulunan API'leri kullanır (Görev Zamanlayıcı, Kimlik Bilgisi Yöneticisi, adlandırılmış borular, bildirimler).
-
-**API anahtarım bir yere gönderiliyor mu?**
-DeepSeek anahtarı yalnız DeepSeek bakiye uç noktasına gönderilir. Günlüğe ya da ayar dosyasına yazılmaz.
-
-## Katkı
-
-Hata bildirimleri ve fikirler [issue](https://github.com/yigityildiz0/burette/issues) olarak açılabilir. Katkı verenler ve YZ kodlama ajanları için derleme, test ve stil kuralları [AGENTS.md](AGENTS.md) dosyasındadır (İngilizce).
+Kadran bağımsız bir projedir. Anthropic, OpenAI, Google, DeepSeek, OpenCode ya da CodexBar ile bağlantılı değildir, onlar tarafından onaylanmamıştır. Ürün adları sahiplerine aittir.
 
 ## Lisans
 
-`MIT OR Apache-2.0` çift lisanslıdır: bkz. [LICENSE-MIT](LICENSE-MIT) ve [LICENSE-APACHE](LICENSE-APACHE). Pakete giren Rust bileşenlerinin lisansları `Cargo.lock`'tan üretilen [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) dosyasındadır:
-
-```powershell
-python paketleme/ucuncu_taraf_bildirimleri_uret.py            # yeniden üretir
-python paketleme/ucuncu_taraf_bildirimleri_uret.py --denetle  # güncel değilse çıkış kodu 1
-```
-
-Paketteki yazı tipleri (Inter, Source Serif 4) SIL Open Font License altındadır; bkz. `apps/arayuz/fontlar/`.
+**MIT OR Apache-2.0** çift lisanslı: [LICENSE-MIT](LICENSE-MIT) ve [LICENSE-APACHE](LICENSE-APACHE). Paketlenen bileşenler [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) dosyasında. Değişiklikler: [CHANGELOG.md](CHANGELOG.md).

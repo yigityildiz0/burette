@@ -1,0 +1,176 @@
+# Sürüm: v* etiketi → üç mimaride kurulum + taşınabilir zip → SHA256SUMS.txt → GitHub sürümü
+# → Scoop manifestini (bucket/kadran.json) yeni özetlerle main'e işler.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      etiket:
+        description: 'Var olan etiket (ör. v0.3.0); sürüm yeniden üretilir, varlıklar üzerine yazılır'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.inputs.etiket || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  ETIKET: ${{ github.event.inputs.etiket || github.ref_name }}
+  TAURI_CLI_SURUMU: 2.12.4
+
+jobs:
+  paketle:
+    name: Paketle (${{ matrix.mimari }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mimari: x64
+            hedef: x86_64-pc-windows-msvc
+            kosucu: windows-latest
+          - mimari: x86
+            hedef: i686-pc-windows-msvc
+            kosucu: windows-latest
+          - mimari: arm64
+            hedef: aarch64-pc-windows-msvc
+            kosucu: windows-11-arm
+    runs-on: ${{ matrix.kosucu }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.ETIKET }}
+      - name: Etiket ile Cargo sürümü eşleşiyor mu
+        run: |
+          $surum = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ("v$surum" -ne $env:ETIKET) { throw "Etiket $env:ETIKET, Cargo.toml sürümü $surum: eşleşmiyor." }
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: ${{ matrix.hedef }}
+      - name: clang (ring ARM64 C kodu için)
+        if: matrix.mimari == 'arm64'
+        run: ./paketleme/ci/clang-hazirla.ps1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: release-${{ matrix.hedef }}
+      - name: tauri-cli
+        run: |
+          $var = (& cargo tauri --version 2>$null)
+          if ($var -ne "tauri-cli $env:TAURI_CLI_SURUMU") {
+            cargo install tauri-cli --version $env:TAURI_CLI_SURUMU --locked
+            if ($LASTEXITCODE -ne 0) { throw 'tauri-cli kurulamadı.' }
+          }
+      - name: Kurulum ve taşınabilir zip
+        run: ./paketleme/kurulum-dosyasi-uret.ps1 -Hedef ${{ matrix.hedef }} -DagitimKlasoru dist -OnbellekTut
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kadran-${{ matrix.mimari }}
+          path: |
+            dist/Kadran-${{ matrix.mimari }}-setup.exe
+            dist/Kadran-${{ matrix.mimari }}-portable.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  yayimla:
+    name: GitHub sürümü
+    needs: paketle
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.ETIKET }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: kadran-*
+          path: dist
+          merge-multiple: true
+      - name: SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          ./paketleme/sha256-ozetleri-uret.ps1 -Klasor dist
+          if ((Get-ChildItem dist -File).Count -ne 7) { throw 'Beklenen 7 varlık (6 paket + SHA256SUMS.txt) yok.' }
+          Push-Location dist; sha256sum -c SHA256SUMS.txt; if ($LASTEXITCODE -ne 0) { throw 'Özet denetimi başarısız.' }; Pop-Location
+      - name: Sürüm notları (CHANGELOG.md)
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          etiket = os.environ["ETIKET"]
+          surum = etiket.removeprefix("v")
+          notlar = ""
+          yol = pathlib.Path("CHANGELOG.md")
+          if yol.exists():
+              baslik = re.compile(r"^##\s*\[?v?" + re.escape(surum) + r"\]?(\s|$)")
+              satirlar, icinde = [], False
+              for satir in yol.read_text(encoding="utf-8").splitlines():
+                  if satir.startswith("## "):
+                      if icinde:
+                          break
+                      icinde = bool(baslik.match(satir))
+                      continue
+                  if icinde:
+                      satirlar.append(satir)
+              notlar = "\n".join(satirlar).strip()
+          if not notlar:
+              notlar = f"Kadran {surum}. Kurulum rehberi / install guide: README.md"
+          depo = os.environ["GITHUB_REPOSITORY"]
+          notlar += (
+              "\n\n### İndirme / Download\n"
+              "| | x64 | ARM64 | x86 (32 bit) |\n|---|---|---|---|\n"
+              + "| Kurulum / Installer | "
+              + " | ".join(f"[setup](https://github.com/{depo}/releases/download/{etiket}/Kadran-{m}-setup.exe)" for m in ("x64", "arm64", "x86"))
+              + " |\n| Taşınabilir / Portable | "
+              + " | ".join(f"[zip](https://github.com/{depo}/releases/download/{etiket}/Kadran-{m}-portable.zip)" for m in ("x64", "arm64", "x86"))
+              + " |\n\nSHA256: `SHA256SUMS.txt` (`sha256sum -c SHA256SUMS.txt`, PowerShell: `Get-FileHash <dosya> -Algorithm SHA256`).\n"
+          )
+          pathlib.Path("notlar.md").write_text(notlar + "\n", encoding="utf-8")
+          PY
+      - name: Sürümü oluştur ya da varlıkları güncelle
+        run: |
+          on_surum=""
+          case "$ETIKET" in *-*) on_surum="--prerelease" ;; esac
+          if gh release view "$ETIKET" >/dev/null 2>&1; then
+            gh release upload "$ETIKET" dist/* --clobber
+          else
+            gh release create "$ETIKET" dist/* --verify-tag --title "Kadran ${ETIKET#v}" --notes-file notlar.md $on_surum
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sha256sums
+          path: dist/SHA256SUMS.txt
+          retention-days: 7
+
+  scoop:
+    name: Scoop manifesti
+    needs: yayimla
+    # Ön sürümler (v1.0.0-rc.1 gibi) Scoop'a yazılmaz.
+    if: ${{ !contains(github.event.inputs.etiket || github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sha256sums
+          path: dist
+      - name: bucket/kadran.json güncelle ve main'e işle
+        run: |
+          python3 paketleme/scoop_guncelle.py "$ETIKET" --ozetler dist/SHA256SUMS.txt
+          if git diff --quiet -- bucket/kadran.json; then echo "Değişiklik yok."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/kadran.json
+          git commit -m "Scoop: kadran ${ETIKET#v}"
+          if ! git push origin HEAD:main; then
+            echo "::warning::main'e yazılamadı (dal koruması ya da yarış). Elle: python paketleme/scoop_guncelle.py $ETIKET"
+          fi

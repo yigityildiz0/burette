@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: yigityildiz0.Kadran
+PackageVersion: {{SURUM}}
+PackageLocale: en-US
+Publisher: Kadran
+PublisherUrl: https://github.com/yigityildiz0
+PublisherSupportUrl: https://github.com/yigityildiz0/kadran/issues
+PackageName: Kadran
+PackageUrl: https://github.com/yigityildiz0/kadran
+License: MIT OR Apache-2.0
+LicenseUrl: https://github.com/yigityildiz0/kadran/blob/main/LICENSE-MIT
+ShortDescription: Every AI limit on one dial. A local quota meter for AI coding tools.
+Description: Kadran measures the quota and balance of AI tools (Claude, Codex, Antigravity and more) locally on your PC and shows them in the system tray and on the desktop. No admin rights needed.
+Moniker: kadran
+Tags:
+  - ai
+  - claude
+  - codex
+  - quota
+  - usage
+  - tray
+ReleaseNotesUrl: https://github.com/yigityildiz0/kadran/releases/tag/v{{SURUM}}
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

@@ -7,10 +7,10 @@
   "havuzlar": {
     "claude_max": {
       "platform": "claude",
-      "etiket": "Claude Max",
+      "etiket": "Claude",
       "durum": "ok",
-      "etkin_kalan": 0.15,
-      "baglayici_pencere": "5s",
+      "etkin_kalan": 0.61,
+      "baglayici_pencere": "hafta",
       "kullanilabilir": true,
       "kaynak": {
         "tur": "mod_koprusu",
@@ -20,13 +20,6 @@
         "hassasiyet": 0.1
       },
       "pencereler": {
-        "5s": {
-          "uzunluk_dk": 300,
-          "kullanilan": 0.85,
-          "kalan": 0.15,
-          "sifirlama": "2026-11-15T21:10:00Z",
-          "etiket": "5-hour limit"
-        },
         "hafta": {
           "uzunluk_dk": 10080,
           "kullanilan": 0.39,
@@ -52,29 +45,83 @@
           "kalan": 0.53,
           "uzunluk_dk": 10080,
           "sifirlama": "2026-11-20T07:00:00Z",
-          "ilk_gorulme": "2026-11-15T12:30:00Z"
+          "ilk_gorulme": "2026-11-15T12:30:00Z",
+          "tasindi": true,
+          "olcum_zamani": "2026-11-15T18:20:00Z"
         }
       },
       "tahmin": {
-        "5s": {
-          "durum": "deneysel",
-          "etiket": "deneysel",
-          "bitis_tahmini": "2026-11-15T20:22:00Z",
-          "bitis_erken": "2026-11-15T20:10:00Z",
-          "bitis_gec": "2026-11-15T20:44:00Z",
-          "saatlik_hiz": 0.281,
-          "sifirlanmadan_biter": true
-        },
         "hafta": {
           "durum": "deneysel",
           "etiket": "deneysel",
+          "bitis_tahmini": "2026-11-18T14:30:00Z",
+          "bitis_erken": "2026-11-17T09:10:00Z",
+          "bitis_gec": "2026-11-19T22:40:00Z",
+          "saatlik_hiz": 0.0089,
+          "sifirlanmadan_biter": true,
           "gunluk_butce": 0.136,
-          "sifirlanmadan_biter": false
+          "yontem": "profil_v2",
+          "guven": 0.62,
+          "aktif_saatlik_hiz": 0.061,
+          "gorev_orani": 0.146,
+          "bitis_kesintisiz": "2026-11-16T05:50:00Z",
+          "sifirlamada_kullanim": {
+            "p10": 0.83,
+            "p50": 1.0,
+            "p90": 1.0
+          },
+          "son_artis": "2026-11-15T19:47:00Z",
+          "bosta_sn": 0,
+          "ornek": 812
+        },
+        "alt:fable": {
+          "durum": "deneysel",
+          "etiket": "deneysel",
+          "saatlik_hiz": 0.0012,
+          "sifirlanmadan_biter": false,
+          "gunluk_butce": 0.195,
+          "yontem": "profil_v2",
+          "guven": 0.41,
+          "aktif_saatlik_hiz": 0.009,
+          "gorev_orani": 0.13,
+          "sifirlamada_kullanim": {
+            "p10": 0.17,
+            "p50": 0.24,
+            "p90": 0.33
+          },
+          "son_artis": "2026-11-15T17:05:00Z",
+          "bosta_sn": 9900,
+          "ornek": 240
         }
       },
-      "baski": "kacin",
+      "baski": "dikkat",
       "hata": null,
-      "notlar": []
+      "notlar": [
+        "nova: bu yükte yok, önceki okumadan taşındı (90 dk önce)"
+      ],
+      "plan": {
+        "kod": "ultra",
+        "gorunen": "Ultra",
+        "kaynak": "tahmin",
+        "guven": "tahmini"
+      },
+      "tempo": {
+        "hafta": {
+          "durum": "acikta",
+          "fark": 0.028,
+          "siddet": "hafif",
+          "yeter": false,
+          "bitis": "2026-11-18T14:30:00Z",
+          "risk": 0.75
+        },
+        "alt:fable": {
+          "durum": "yedekte",
+          "fark": -0.242,
+          "siddet": "guclu",
+          "yeter": true,
+          "risk": 0.0
+        }
+      }
     },
     "codex_plus": {
       "platform": "codex",
@@ -94,7 +141,8 @@
           "uzunluk_dk": 300,
           "kullanilan": 0.0,
           "kalan": 1.0,
-          "sifirlama": "2026-11-16T00:50:00Z"
+          "etiket": "5 saatlik",
+          "aktif": false
         },
         "hafta": {
           "uzunluk_dk": 10080,
@@ -103,7 +151,16 @@
           "sifirlama": "2026-11-18T10:28:00Z"
         }
       },
-      "tahmin": {},
+      "tahmin": {
+        "5s": {
+          "durum": "tahmin_yok",
+          "neden": "kullanım henüz başlamadı"
+        },
+        "hafta": {
+          "durum": "tahmin_yok",
+          "neden": "pencere kotası zaten doldu"
+        }
+      },
       "baski": "kacin",
       "ek": {
         "sifirlama_kredisi": {
@@ -116,7 +173,27 @@
       "hata": null,
       "notlar": [
         "haftalık bitti, 5s dolu görünse de kullanılamaz"
-      ]
+      ],
+      "plan": {
+        "kod": "plus",
+        "gorunen": "Plus",
+        "kaynak": "app_server",
+        "guven": "kesin"
+      },
+      "tempo": {
+        "5s": {
+          "durum": "bilinmiyor",
+          "fark": 0.0,
+          "siddet": "yok"
+        },
+        "hafta": {
+          "durum": "acikta",
+          "fark": 0.373,
+          "siddet": "guclu",
+          "yeter": false,
+          "risk": 1.0
+        }
+      }
     },
     "codex_spark": {
       "platform": "codex",
@@ -156,6 +233,15 @@
         "ilk_gorulme": "2026-11-10T08:00:00Z",
         "son_gorulme": "2026-11-15T19:48:00Z",
         "yasam": "aktif"
+      },
+      "tempo": {
+        "480dk": {
+          "durum": "planinda",
+          "fark": 0.012,
+          "siddet": "yok",
+          "yeter": true,
+          "risk": 0.05
+        }
       }
     },
     "agy_gemini": {
@@ -207,6 +293,22 @@
         "ilk_gorulme": "2026-08-01T09:00:00Z",
         "son_gorulme": "2026-11-15T19:41:20Z",
         "yasam": "aktif"
+      },
+      "tempo": {
+        "5s": {
+          "durum": "acikta",
+          "fark": 0.107,
+          "siddet": "orta",
+          "yeter": false,
+          "risk": 0.6
+        },
+        "hafta": {
+          "durum": "acikta",
+          "fark": 0.121,
+          "siddet": "guclu",
+          "yeter": true,
+          "risk": 0.15
+        }
       }
     },
     "agy_claude_gpt": {
@@ -288,7 +390,8 @@
         "ebeveyn_havuz": "agy_gemini",
         "ebeveyn_guven": "tahmini"
       },
-      "etkin_kalan_zincir": 0.46
+      "etkin_kalan_zincir": 0.46,
+      "hata_sayaci": 3
     },
     "agy_gemini_5_xenon": {
       "platform": "agy",
@@ -366,7 +469,8 @@
         "ilk_gorulme": "2026-10-20T08:00:00Z",
         "son_gorulme": "2026-11-13T15:00:00Z",
         "yasam": "gorulmuyor"
-      }
+      },
+      "hata_sayaci": 1
     },
     "deepseek": {
       "platform": "deepseek",

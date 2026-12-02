@@ -1,0 +1,24 @@
+[package]
+name = "kadran-maliyet"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Yerel Claude Code ve Codex günlüklerinden token ve API-eşdeğeri maliyet özeti"
+
+[dependencies]
+# Satır ön süzgeci için SIMD alt dizi araması. Yeni üçüncü taraf kod değil: serde_json
+# üzerinden zaten bağımlılık ağacında (Cargo.lock'ta 2.8.3); burada doğrudan kullanılıyor.
+memchr = "2.8"
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+
+# Yalnız ölçüm örneği (`examples/olcum.rs`): tepe bellek için `K32GetProcessMemoryInfo`.
+[target.'cfg(windows)'.dev-dependencies]
+windows = { workspace = true, features = ["Win32_System_ProcessStatus"] }
+
+[lints]
+workspace = true
