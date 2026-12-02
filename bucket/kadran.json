@@ -10,13 +10,16 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-x64-portable.zip"
+            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-x64-portable.zip",
+            "hash": "0298a765ffbd36533bfb8c191928bdf925c66784183c5d45b40fb5b13e31f505"
         },
         "arm64": {
-            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-arm64-portable.zip"
+            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-arm64-portable.zip",
+            "hash": "08941c00b5a684331316da747314cb8fb9b62e96671ac008e9056d72fba69663"
         },
         "32bit": {
-            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-x86-portable.zip"
+            "url": "https://github.com/yigityildiz0/kadran/releases/download/v0.3.0/Kadran-x86-portable.zip",
+            "hash": "a08c4c31a233d73fd6ffeb2e5518e093f1878038aecc5e129cd02f463d1a338e"
         }
     },
     "pre_uninstall": [
